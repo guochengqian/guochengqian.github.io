@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgoPlay · SIGGRAPH Asia 2026</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<!--
+  EgoPlay: Event-Triggered Video Editing for Egocentric Streams
+  SIGGRAPH Asia 2026 · Technical Papers · session "Generative Video and Editing" · 10-minute oral
+  Rebuilt from 1_EgoPlay_oral_10min.pptx in the style of the CanvasComposer deck.
+
+  Open this file in Chrome (double-click works, no server needed).
+  Keys: right/space/PageDown next · left/PageUp back · F fullscreen · N notes · P presenter window · O overview · C clock · T reset timer · R replay · M sound · B black · ? help
+  Each <section class="slide"> is one slide. data-step="n" reveals an element at step n; data-until="m" hides it again after step m;
+  data-at="cls:n" adds class cls from step n on. Speaker notes live in <aside class="notes">.
+-->
+<div id="stage" tabindex="0" aria-label="The presentation">
+<canvas id="gl"></canvas>
+<div id="gl-labels" aria-hidden="true"><span>source stream</span><span>output</span><span>event X happens</span><span class="acc">edit Y starts here</span><span>X never happens: nothing is edited</span><span class="acc">edited from the first frame</span></div>
+
+<!-- 1 ─────────────────────────────────────────────── title -->
+<section class="slide s-title" id="title" data-title="EgoPlay" data-chrome="off">
+  <div class="brand">
+    <img class="sa" src="assets/logo/sa26.png" alt="SIGGRAPH Asia 2026, Kuala Lumpur">
+    <div class="sess">Technical Papers<br>Generative Video and Editing</div>
+  </div>
+  <h1>EgoPlay</h1>
+  <p class="sub"><em>Event-Triggered</em> Video Editing for Egocentric Streams</p>
+
+  <!-- preview: six real EgoPlay outputs in one video; each tile has its own event timeline -->
+  <p class="tag" style="left:96px;top:424px"><b>EgoPlay outputs</b> · every edit waits for its trigger</p>
+  <div class="pv" style="left:96px;top:466px;width:1100px;height:412px">
+    <video id="pv" src="assets/video/preview.mp4" muted loop playsinline preload="auto" data-still="4.6"></video>
+    <div class="grid">
+      <div class="cell"><b>EDIT ON</b><div class="tl" data-video="pv" data-b="17" data-e="24" data-a="40"></div></div>
+      <div class="cell"><b>EDIT ON</b><div class="tl" data-video="pv" data-b="0" data-e="32" data-a="49"></div></div>
+      <div class="cell"><b>EDIT ON</b><div class="tl" data-video="pv" data-b="41" data-e="31" data-a="9"></div></div>
+      <div class="cell"><b>EDIT ON</b><div class="tl" data-video="pv" data-b="11" data-e="50" data-a="20"></div></div>
+      <div class="cell"><b>EDIT ON</b><div class="tl" data-video="pv" data-b="16" data-e="32" data-a="33"></div></div>
+      <div class="cell"><b>EDIT ON</b><div class="tl" data-video="pv" data-b="8" data-e="52" data-a="21"></div></div>
+    </div>
+  </div>
+  <div class="abs" style="left:1256px;top:480px;width:568px">
+    <p class="quote">“When <b>X</b> happens, do <b>Y</b>.”</p>
+    <p class="cap" style="margin-top:28px;font-size:29px">The model decides <b>whether</b> and <b>when</b> the event occurs, leaves earlier frames untouched, and edits only what follows.</p>
+    <div class="legend" style="margin-top:34px"><span><i style="background:#c3c8d1"></i>unchanged</span><span><i style="background:var(--yellow)"></i>event X</span><span><i style="background:var(--accent)"></i>edit Y</span></div>
+  </div>
+
+  <p class="authors">Jinjie Mai<sup>1,2</sup>, Gordon Guocheng Qian<sup>1</sup>, Willi Menapace<sup>1</sup>, Arpit Sahni<sup>1</sup>, Chaoyang Wang<sup>1</sup>, Ashkan Mirzaei<sup>1</sup>, Runjia Li<sup>1</sup>, Sergey Tulyakov<sup>1</sup>, Bernard Ghanem<sup>2</sup>, Peter Wonka<sup>1,2</sup>, Rameen Abdal<sup>1</sup></p>
+  <div class="affil"><img src="assets/logo/snap.png" alt=""><span><sup>1</sup>Snap Inc.</span><img class="k" src="assets/logo/kaust.png" alt="" style="margin-left:18px"><span><sup>2</sup>KAUST</span></div>
+  <aside class="notes">[0:00 · 35 s]
+Hi everyone. This is EgoPlay, joint work between Snap and KAUST.
+Video editors today take an instruction and apply it to the whole clip. We ask for something different: "when X happens, do Y". On the left are six real outputs. Watch the bar under each one: grey means the video is untouched, yellow is the event, and the edit only switches on in the orange part.</aside>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────── spotlight -->
+<section class="slide" id="spotlight" data-title="Task and spotlight video">
+  <p class="kicker"><b>01</b> · Our task, in 25 seconds</p>
+  <div class="screen" style="left:272px;top:150px;width:1376px;height:774px"><video src="assets/video/spotlight.mp4" muted playsinline preload="auto" data-still="12"></video></div>
+  <p class="src">Spotlight video. Plays once; R replays it, M turns its sound on.</p>
+  <aside class="notes">[0:35 · 30 s]
+(Let the spotlight video play, about 23 seconds. It is muted by default: press M for sound, R to replay.)
+Today's editors do spatial edits on every frame. Event-triggered editing is temporal: the prompt names an event, and the edit begins only once that event has happened.</aside>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────── motivation -->
+<section class="slide" id="motivation" data-title="Motivation">
+  <p class="kicker"><b>02</b> · Motivation</p>
+  <h2 style="font-size:64px;max-width:1728px">Video-to-video should be <em>interactive</em> and <em>real-time</em>.</h2>
+  <div class="fig" style="left:270px;top:288px;width:1380px;height:672px"><img src="assets/img/teaser.png" alt="A source video; a spatially grounded edit applied to every frame; a temporally grounded edit that starts when the palm is turned up."></div>
+  <aside class="notes">[1:05 · 40 s]
+For glasses and other egocentric streams, the future of video-to-video is interactive and real time. Spatial grounding, "replace the chair with a potted tree", is what editors already do: the edit is there from the first frame.
+Temporal grounding is missing. "When I upturn my palm, add a fireball to my hand": nothing should change until the palm turns, and then the edit has to appear and persist.</aside>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────── task (WebGL film strips) -->
+<section class="slide" id="task" data-title="Task: when X happens, do Y" data-gl="task" data-steps="3">
+  <p class="kicker"><b>03</b> · Task</p>
+  <h2>“When <em>X</em> happens, do <em>Y</em>.”</h2>
+  <img class="fallback abs" style="left:300px;top:270px;width:1000px" src="assets/img/teaser.png" alt="">
+  <div class="steps4" style="top:752px">
+    <div data-step="0"><i>01</i><b>Regular prompt</b>applied immediately, persists</div>
+    <div data-step="1"><i>02</i><b>Event prompt</b>output unchanged until the event is detected; then edit only the continuation</div>
+    <div data-step="2"><i>03</i><b>Negative event</b>if X never happens, never edit</div>
+    <div data-step="3"><i>04</i><b>Causal variant</b>chunk by chunk, no future frames</div>
+  </div>
+  <p class="src">Frames from one clip of our Ego4D benchmark: source, EgoEdit (regular prompt) and EgoPlay (event prompt).</p>
+  <aside class="notes">[1:45 · 55 s]
+Here is the task on one real clip. Top strip is the source stream, bottom strip is the output. With a regular prompt the edit is applied immediately, on every frame.
+[CLICK] With an event prompt, "after you put the hammer on the floor, add glowing runes", the output must stay identical to the source until the event is detected, and only the continuation is edited. The event time is never given.
+[CLICK] Negative event: if X never happens, the model must not edit at all.
+[CLICK] And for streaming we need a causal variant: it sees the video chunk by chunk, with no access to future frames.</aside>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────── method -->
+<section class="slide" id="method" data-title="Method: EgoPlay and EgoPlay-Causal">
+  <p class="kicker"><b>04</b> · Method</p>
+  <h2>One event-aware editor, <em>two variants</em>.</h2>
+  <div class="fig" style="left:96px;top:286px;width:980px;height:681px"><img src="assets/img/method.png" alt="EgoPlay bidirectional: full self-attention DiT. EgoPlay causal: full attention within blocks, causal attention across blocks, with a KV cache."></div>
+  <ul class="list abs" style="left:1150px;top:300px;width:674px">
+    <li><b>Input</b>: a source video and an event-triggered instruction</li>
+    <li><b>One model, two jobs</b>: it jointly infers <b>when</b> the trigger occurs and <b>what</b> edit to apply. The event boundary is never given</li>
+    <li><b>EgoPlay</b> (bidirectional): learns this end to end from event-triggered V2V supervision</li>
+    <li><b>EgoPlay-Causal</b>: restricts temporal attention, so inference is streamable chunk by chunk</li>
+  </ul>
+  <aside class="notes">[2:40 · 50 s]
+The method is deliberately simple. We do not cascade an event detector with an editor. One video diffusion transformer takes the source video and the event-triggered instruction, and jointly decides when the trigger occurs and what to edit.
+EgoPlay is the bidirectional model, with full self-attention over all frames. EgoPlay-Causal restricts temporal attention: full attention inside a block, causal across blocks, with a KV cache, so it can run as a stream.</aside>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────── streaming -->
+<section class="slide" id="streaming" data-title="Streaming editing" data-steps="7">
+  <p class="kicker"><b>04</b> · Method · streaming</p>
+  <h2 style="font-size:64px;max-width:none;white-space:nowrap">Streaming: edit <em>chunk by chunk</em>, steer it as you go.</h2>
+  <!-- Every reveal is one key press: 0 first source chunk · 1 prompt "Add a dog" · 2 edited chunk 1 · 3 source chunk 2 (cache fills)
+       · 4 edited chunk 2 · 5 event prompt "When I give a thumbs-up, add a hat to the dog" · 6 source chunk 3, the thumbs-up · 7 edited chunk 3 -->
+
+  <p class="tag" data-step="2" style="left:96px;top:372px"><b>edited stream</b></p>
+  <p class="tag" style="left:96px;top:822px"><b>source stream</b><br>time →</p>
+
+  <div class="chunk out" data-step="2" style="left:420px;top:292px"><img src="assets/img/stream-o-dog-fist.jpg" alt=""></div>
+  <div class="chunk out" data-step="4" style="left:800px;top:292px"><img src="assets/img/stream-o-dog-highfive.jpg" alt=""></div>
+  <div class="chunk out" data-step="7" style="left:1180px;top:292px"><img src="assets/img/stream-o-dog-hat.jpg" alt=""></div>
+  <div class="varrow" data-step="2" style="left:590px;top:500px;height:54px"></div>
+  <div class="varrow" data-step="4" style="left:970px;top:500px;height:54px"></div>
+  <div class="varrow" data-step="7" style="left:1350px;top:500px;height:54px"></div>
+
+  <div class="model" style="left:420px;top:560px;width:1104px;height:112px">
+    <div>EgoPlay-Causal<small>block-causal diffusion transformer</small></div>
+    <div class="kv"><span style="margin-right:8px">past KV cache</span><i data-at="full:3,pop:6"></i><i data-at="full:6"></i><i></i></div>
+  </div>
+
+  <div class="varrow" style="left:590px;top:680px;height:44px"></div>
+  <div class="varrow" data-step="3" style="left:970px;top:680px;height:44px"></div>
+  <div class="varrow" data-step="6" style="left:1350px;top:680px;height:44px"></div>
+  <div class="chunk" style="left:420px;top:730px"><img src="assets/img/stream-s-fist.jpg" alt=""></div>
+  <div class="chunk" data-step="3" style="left:800px;top:730px"><img src="assets/img/stream-s-palm.jpg" alt=""></div>
+  <div class="chunk" data-step="6" style="left:1180px;top:730px"><img src="assets/img/stream-s-thumb.jpg" alt=""></div>
+
+  <div class="chip" data-step="1" data-at="old:6" style="left:96px;top:512px;width:290px"><b>Edit 1</b>“Add a dog”</div>
+  <div class="chip" data-step="5" style="left:96px;top:622px;width:290px"><b>Edit 2 · on event</b>“<em>When I give a thumbs-up</em>, add a hat to the dog”</div>
+  <div class="arrow" data-step="1" style="left:392px;top:614px;width:22px"></div>
+
+  <ul class="list abs" style="left:1570px;top:300px;width:254px;font-size:24px">
+    <li data-step="1">The current chunk and the current instruction go in</li>
+    <li data-step="3">Past chunks are kept as a <b>KV cache</b></li>
+    <li data-step="5">A <b>new event prompt</b> arrives mid-stream: the edit waits for its trigger</li>
+    <li data-step="6">Old cache and old instructions are popped</li>
+  </ul>
+  <aside class="notes">[3:30 · 50 s]
+(Eight key presses on this slide; each one reveals one thing.)
+This is what streaming buys us. The source stream arrives chunk by chunk at the bottom: here is the first chunk.
+[CLICK] The user gives an instruction: "add a dog".
+[CLICK] The edited chunk comes out on top, with the dog.
+[CLICK] The next chunk arrives. Past chunks are not recomputed, they sit in a KV cache.
+[CLICK] So the dog stays consistent, and now high-fives the hand.
+[CLICK] Mid-stream the user adds an event prompt: "when I give a thumbs-up, add a hat to the dog". Nothing changes yet: the event has not happened.
+[CLICK] The third chunk arrives, and in it the thumb goes up. The oldest cache entries and instructions are popped.
+[CLICK] The trigger has happened, so the hat is added.</aside>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────── data: event-aware supervision -->
+<section class="slide" id="supervision" data-title="Event-aware supervision">
+  <p class="kicker"><b>05</b> · Data</p>
+  <h2>A data-driven way to make the model <em>aware of events</em>.</h2>
+
+  <p class="tag" style="left:96px;top:330px"><b>source video</b> · sampled to 81 frames</p>
+  <div class="bar" style="left:96px;top:366px;width:1000px"><div class="b" style="width:21%">before</div><div class="e" style="width:30%">event frames</div><div class="a" style="width:49%">after the event</div></div>
+  <div class="varrow down" style="left:886px;top:448px;height:40px"></div>
+
+  <div class="chip" style="left:96px;top:496px;width:500px"><b>Event edit prompt</b>“When the cat sits down, add a hat”</div>
+  <div class="arrow" style="left:606px;top:548px;width:62px"></div>
+  <div class="model" style="left:680px;top:496px;width:416px;height:106px"><div>EgoPlay<small>fine-tuned V2V diffusion transformer</small></div></div>
+  <div class="varrow down" style="left:886px;top:610px;height:40px"></div>
+
+  <p class="tag" style="left:96px;top:664px"><b>training target</b> · edited only after the event</p>
+  <div class="bar" style="left:96px;top:700px;width:1000px"><div class="b" style="width:51%">unchanged, same as the source</div><div class="a ed" style="width:49%">edited: a hat is added</div></div>
+
+  <ul class="list abs" style="left:1180px;top:340px;width:644px">
+    <li><b>Positive event</b>: the target is edited only on the frames after the event</li>
+    <li><b>Fabricated event</b>: the trigger never happens, so the target is the untouched source</li>
+    <li><b>Multiple events</b> in one prompt, some real and some fabricated</li>
+    <li>The event time is in the supervision, <b>never in the input</b></li>
+  </ul>
+  <aside class="notes">[4:20 · 40 s]
+How do we teach a video editor about events? With data. Take a video, sampled to 81 frames, with an annotated event. The prompt is "when the cat sits down, add a hat". The training target is the source, unchanged, up to the end of the event, and edited only afterwards.
+For a fabricated event that never happens, the target is simply the untouched source. And one prompt can contain several events. The event time is only in the supervision: the model never receives it as input.</aside>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────── data pipeline -->
+<section class="slide" id="pipeline" data-title="Data pipeline">
+  <p class="kicker"><b>05</b> · Data</p>
+  <h2>A pipeline for promptable events: <em>106K pairs</em>.</h2>
+  <div class="fig" style="left:96px;top:292px;width:1728px;height:664px"><img src="assets/img/data-pipeline.png" alt="Video collection and prefiltering, human event annotation, VLM-generated event and edit prompts, edit modes, synthesized edits, statistics."></div>
+  <aside class="notes">[5:00 · 45 s]
+The pipeline, left to right. We start from Ego4D plus common videos and prefilter for quality. Human annotators mark events with start and end times, such as "I open the water bottle". A VLM then writes fabricated events and edit prompts.
+We compose three kinds of prompts, positive, negative and multiple events, and synthesize the targets: edits are applied after positive events and not at all for negative ones. In total about 106 thousand event-triggered clip and prompt pairs, 21 edit types, 4 event modes. The median event is about one second long.</aside>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────── data examples (new) -->
+<section class="slide" id="examples" data-title="Data examples" data-steps="2">
+  <p class="kicker"><b>05</b> · Data · examples</p>
+  <h2 style="font-size:60px">What one sample looks like.</h2>
+  <span class="colhead" style="left:96px;top:262px">event-triggered prompt</span>
+  <span class="colhead" style="left:630px;top:262px">source</span>
+  <span class="colhead" style="left:990px;top:262px">target</span>
+  <span class="colhead" style="left:1390px;top:262px">event timeline · 81 frames</span>
+
+  <div class="ex" data-step="0" style="top:296px">
+    <p class="p"><b>Positive event</b><em>After you put the hammer on the floor</em>, add swirling indigo runes that glow faintly along the edges of the lawnmower’s orange casing …</p>
+    <video id="ex-pos" src="assets/video/data-pos.mp4" muted loop playsinline preload="auto" data-still="4.4"></video>
+    <div class="t"><div class="tl" data-video="ex-pos" data-b="17" data-e="24" data-a="40"></div><p><b>17</b> before · <b>24</b> event · <b>40</b> after<br>edited only after the event</p></div>
+  </div>
+  <div class="ex" data-step="1" style="top:528px">
+    <p class="p"><b>Negative event · fabricated trigger</b><em>After I adjust the phone screen brightness</em>, add a ginger tabby kitten briefly batting at the loose end of the yarn …</p>
+    <video id="ex-neg" src="assets/video/data-neg.mp4" muted loop playsinline preload="auto" data-still="4.4"></video>
+    <div class="t"><div class="tl" data-video="ex-neg" data-b="81" data-e="0" data-a="0"></div><p>the trigger <b>never happens</b><br>target = source, no edit</p></div>
+  </div>
+  <div class="ex" data-step="2" style="top:760px">
+    <p class="p"><b>Multiple events · mixed</b><em>Once I pick up the screwdriver and place it on the ground</em>, transform the caliper bracket into … a fox … <em>Once I have finished turning the caliper bracket with both hands</em>, replace it with a hollow ceramic mask …</p>
+    <video id="ex-multi" src="assets/video/data-multi.mp4" muted loop playsinline preload="auto" data-still="4.6"></video>
+    <div class="t"><div class="tl" data-video="ex-multi" data-b="11" data-e="50" data-a="20"></div><p><b>11</b> before · <b>50</b> event · <b>20</b> after<br>only the event that happens fires</p></div>
+  </div>
+  <p class="src" style="bottom:66px">Samples from our public Ego4D event benchmark (project page); prompts shortened with “…”.</p>
+  <aside class="notes">[5:45 · 50 s]
+Three real samples. Each has an event-triggered prompt, a source clip, a target clip and an event timeline.
+A positive event: "after you put the hammer on the floor, add glowing runes". 17 frames before, 24 frames of event, and the target is edited only on the last 40.
+[CLICK] A negative event: the trigger, adjusting the phone brightness, never happens in this clip. So the target is the source: no kitten.
+[CLICK] Multiple events in one prompt, a mix of real and fabricated triggers. Only the event that actually happens fires, and the bracket turns into the fox mask at the end.</aside>
+</section>
+
+<!-- 10 ────────────────────────────────────────────── methods compared -->
+<section class="slide" id="baselines" data-title="How each method handles the event">
+  <p class="kicker"><b>06</b> · Baselines</p>
+  <h2>How each method <em>handles the event</em>.</h2>
+  <div class="fig" style="left:216px;top:278px;width:1488px;height:707px"><img src="assets/img/methods-compared.png" alt="EgoEdit drops the event clause and edits the whole clip. A VLM-guided cascade detects, then edits the suffix and stitches. The oracle uses the ground-truth event time. EgoPlay and EgoPlay-Causal infer the start from the pixels in one model."></div>
+  <aside class="notes">[6:35 · 45 s]
+What do we compare against? EgoEdit, the state-of-the-art egocentric editor: it has no notion of events, so the event clause is dropped and it edits from the first frame.
+A VLM-guided cascade: a VLM decides whether and when the event happens and rewrites the prompt, the editor edits the suffix, and we stitch it to the prefix. Two models and a hard seam.
+The oracle uses the ground-truth event time: an upper bound, not deployable.
+EgoPlay is one diffusion transformer that infers the start from the pixels, with no detector and no stitching. EgoPlay-Causal makes the same decision online.</aside>
+</section>
+
+<!-- 11 ────────────────────────────────────────────── evaluation -->
+<section class="slide" id="evaluation" data-title="Benchmark and event-aware evaluation">
+  <p class="kicker"><b>07</b> · Evaluation</p>
+  <h2>A benchmark that <em>checks the timing</em>.</h2>
+  <ul class="list abs" style="left:96px;top:300px;width:850px">
+    <li><b>Ego4D event edit benchmark</b>: 150 videos × 4 event modes = 600 samples</li>
+    <li><b>Modes</b>: single / multiple positive; single / multiple negative (must refuse)</li>
+    <li><b>VLM as a judge</b>: 0–3 × {editing, visual, background} → total 0–9</li>
+    <li><b>Event-aware</b>: untouched before the trigger, edited after, nothing if no event</li>
+    <li><b>Oracle GT target</b>: ground-truth boundary + the same editor (upper bound)</li>
+  </ul>
+  <div class="fig" style="left:1040px;top:262px;width:784px;height:575px"><img src="assets/img/chart-average.png" alt="Average total VLM score over the four event modes: EgoEdit 6.84, VLM-guided 6.99, EgoPlay 8.01, EgoPlay-Causal 7.86, oracle 8.69."></div>
+  <p class="cap abs" style="left:1040px;top:856px;width:784px;font-size:24px"><b>Negative modes:</b> VLM-guided scores 8.99 by never editing; EgoPlay 8.33 while still editing positives (8.02 vs 6.64 for EgoEdit).</p>
+  <aside class="notes">[7:20 · 45 s]
+Existing metrics only ask "is the edit good". We need to ask "is it good, and at the right time". So we built a benchmark on Ego4D: 150 videos times 4 event modes, 600 samples. A VLM judge scores editing quality, visual quality and background consistency, each 0 to 3, and the scoring is event-aware: frames before the trigger must be untouched, and for negative prompts nothing may change.
+Averaged over the four modes, EgoPlay reaches 8.01 out of 9 and the causal variant 7.86, against 6.84 for EgoEdit and 6.99 for the VLM cascade. The oracle with the true boundary is 8.69.</aside>
+</section>
+
+<!-- 12 ────────────────────────────────────────────── results per mode -->
+<section class="slide" id="results" data-title="Results per event mode">
+  <p class="kicker"><b>08</b> · Results</p>
+  <h2>Results per <em>event mode</em>.</h2>
+  <div class="fig" style="left:96px;top:284px;width:1290px;height:628px"><img src="assets/img/chart-modes.png" alt="Total VLM score per event mode for EgoEdit, VLM-guided, EgoPlay and EgoPlay-Causal, with the oracle as a dashed line."></div>
+  <div class="stat" style="left:1450px;top:300px;width:374px"><b style="color:var(--accent)">+17.7%</b>editing quality over EgoEdit</div>
+  <div class="stat" style="left:1450px;top:500px;width:374px"><b>+15.7%</b>editing quality over the VLM-guided cascade</div>
+  <div class="stat" style="left:1450px;top:730px;width:374px"><b>&lt; ½</b>of the cascade’s GPU memory</div>
+  <p class="src">Ego4D benchmark, total VLM score (0–9) per event mode; dashed = oracle with the ground-truth boundary.</p>
+  <aside class="notes">[8:05 · 40 s]
+Per mode. On positive events, single or mixed with negatives, the baselines fall well behind: EgoEdit edits too early, and the cascade often misses the event.
+On negative modes the cascade gets a near-perfect 8.99 simply by never editing, which is the right answer there, but it is the same behaviour that hurts it on positives. EgoPlay stays above 8 on every mode.
+Overall, relative to EgoEdit we gain 17.7 percent in editing quality, and 15.7 percent over the VLM-guided cascade while using less than half its GPU memory.</aside>
+</section>
+
+<!-- 13 ────────────────────────────────────────────── event-conditioned results -->
+<section class="slide" id="event-results" data-title="Event-conditioned results" data-steps="1">
+  <p class="kicker"><b>08</b> · Results · event-conditioned</p>
+  <h2 style="font-size:64px;max-width:none;white-space:nowrap">Editing is <em>triggered</em> during streaming generation.</h2>
+
+  <div data-step="0" data-until="0" class="swap">
+    <div class="clip" style="left:96px;top:330px;width:840px"><span class="lab" style="left:0">source</span><span class="lab" style="left:50%">edited</span><video src="assets/video/res-facepaint.mp4" muted loop playsinline preload="auto" data-still="4"></video>
+      <p><em>After detecting the woman finishing painting on her lips</em>, add thin tendrils of electric blue sparks crackling along the edges of the skull paint on her face, subtly illuminating the surrounding skin without altering anything else.</p></div>
+    <div class="clip" style="left:984px;top:330px;width:840px"><span class="lab" style="left:0">source</span><span class="lab" style="left:50%">edited</span><video src="assets/video/res-goldenhour.mp4" muted loop playsinline preload="auto" data-still="4"></video>
+      <p><em>After detecting the man finishing waving his hands and the yellow text disappearing</em>, shift the lighting to warm golden-hour glow with soft volumetric rays filtering through the window, illuminating dust motes in the air.</p></div>
+  </div>
+  <div data-step="1" class="swap">
+    <div class="clip" style="left:96px;top:330px;width:690px"><span class="lab" style="left:0">source</span><span class="lab" style="left:50%">edited</span><video src="assets/video/res-sneaker.mp4" muted loop playsinline preload="auto" data-still="4"></video>
+      <p><em>Once you detect the camera-operator showing the back side of the sneaker</em>, add a faint shimmering stardust trail swirling around the heel’s black panel …</p></div>
+    <div class="clip" style="left:846px;top:330px;width:978px"><span class="lab" style="left:0">source</span><span class="lab" style="left:50%">edited</span><video src="assets/video/res-comic.mp4" muted loop playsinline preload="auto" data-still="4.6"></video>
+      <!-- The source .pptx captioned this clip with the fox-mask prompt, but the clip is the tablet one; the prompt below is this clip's, from the project page. -->
+      <p><em>Following I click on the tablet</em>, render the entire scene as a vintage comic book with bold halftone dots and hand-inked line work, preserving all objects and positions.</p></div>
+  </div>
+  <aside class="notes">[8:45 · 35 s]
+Some results. Source on the left of each pair, edited on the right; a red frame appears when the edit is active. The sparks only appear once she has finished painting her lips. The golden-hour lighting only arrives after he stops waving and the yellow text disappears.
+[CLICK] It works beyond Ego4D-style footage too: the stardust waits until the back of the sneaker is shown. And a global restyle: the whole scene turns into a comic book, but only after the tablet has been clicked.</aside>
+</section>
+
+<!-- 14 ────────────────────────────────────────────── interactive results -->
+<section class="slide" id="interactive" data-title="Interactive results">
+  <p class="kicker"><b>08</b> · Results · interactive</p>
+  <h2 style="font-size:64px;max-width:none;white-space:nowrap">Interactive: <em>new instructions</em> arrive mid-stream.</h2>
+  <div class="clip" style="left:96px;top:296px;width:840px"><video src="assets/video/int-corgi.mp4" muted loop playsinline preload="auto" data-still="6"></video></div>
+  <div class="clip" style="left:984px;top:296px;width:840px"><video src="assets/video/int-cat.mp4" muted loop playsinline preload="auto" data-still="6"></video></div>
+  <div class="clip" style="left:96px;top:646px;width:840px"><video src="assets/video/int-panda.mp4" muted loop playsinline preload="auto" data-still="6"></video></div>
+  <div class="clip" style="left:984px;top:646px;width:840px"><video src="assets/video/int-creature.mp4" muted loop playsinline preload="auto" data-still="6"></video></div>
+  <aside class="notes">[9:20 · 25 s]
+And the interactive setting, with the auto-regressive streaming model. Each clip starts with a first edit, for example "add a corgi that licks the hand". Midway a second instruction arrives, "add a Christmas hat to the corgi", or sparkles around the cat, or replace the panda with a butterfly, and the stream follows it while the interaction with the hand continues.</aside>
+</section>
+
+<!-- 15 ────────────────────────────────────────────── close -->
+<section class="slide s-close" id="thanks" data-title="Thank you" data-chrome="off">
+  <img class="sa" src="assets/logo/sa26.png" alt="SIGGRAPH Asia 2026">
+  <p class="kicker" style="margin-top:8px">EgoPlay</p>
+  <h2>Edits that wait for <em>the right moment</em>.</h2>
+  <ul class="list take" style="top:330px">
+    <li><b>Event-triggered editing</b>: “when X happens, do Y”, learned end to end in one model</li>
+    <li><b>106K event-triggered pairs</b>: positive, fabricated-negative and multi-event prompts</li>
+    <li><b>EgoPlay-Causal</b>: the same decision, streamed chunk by chunk</li>
+  </ul>
+  <div class="pv" style="left:1010px;top:330px;width:814px;height:305px"><video src="assets/video/preview.mp4" muted loop playsinline preload="auto" data-still="4.6"></video></div>
+  <div class="links">
+    <figure class="qrc"><img src="assets/img/qr.svg" alt="QR code: project page"><b>Project page</b><span>egoplay2026.github.io/egoplay</span><span>arXiv 2607.24560</span></figure>
+    <figure class="qrc"><img src="assets/img/qr-x.svg" alt="QR code: X profile"><b>X / Twitter</b><span>@guocheng_qian</span></figure>
+    <figure class="qrc"><img src="assets/img/qr-xhs.svg" alt="QR code: Xiaohongshu profile"><b>小红书</b><span>Xiaohongshu</span></figure>
+  </div>
+  <p class="thanks">Thank you.<br>Questions?</p>
+  <aside class="notes">[9:45 · 15 s]
+To sum up: EgoPlay makes video edits wait for the right moment. One model learns event detection, restraint and editing together, from 106 thousand event-triggered pairs, and the causal variant does it on a live stream.
+Results, paper and the benchmark are at the first QR code; the other two are my X and Xiaohongshu. Thank you.</aside>
+</section>
+
+<div id="chrome"><img src="assets/logo/sa26-emblem.png" alt=""><span>SIGGRAPH ASIA 2026 · GENERATIVE VIDEO AND EDITING</span><span class="sp"></span><span>EGOPLAY</span><span id="pg"></span></div>
+<div id="bar"></div>
+</div>
+<div id="ui"></div>
+
+<script src="assets/three.iife.min.js"></script>
+<script src="assets/embedded.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
