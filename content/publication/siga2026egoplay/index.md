@@ -7,7 +7,7 @@ draft = false
 # Authors. Comma separated list, e.g. ["Bob Smith", "__**David Jones**__"].
 authors = [
 "Jinjie Mai", 
-"__**Gordon Guocheng Qian**__", 
+"__**Gordon Guocheng Qian**__<sup>†</sup>", 
 "Willi Menapace", 
 "Arpit Sahni", 
 "Chaoyang Wang", 
