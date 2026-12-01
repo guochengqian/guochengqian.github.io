@@ -192,7 +192,7 @@ const GL = (() => {
   const base = { vis: 1, x: 0, y: 0, w: 800, rx: 0, ry: 0, d: 0, frame: 1, subj: 1, bg: 1, sway: 0, grid: 0, prune: 0, seq: 0, dir: 1, tags: 1 };
   const P = (o) => Object.assign({}, base, o);
   const POSES = {
-    title:    [P({ x: -470, y: -130, w: 540, rx: -.13, ry: -.5, d: 105, sway: 1, dir: -1 })],
+    title:    [P({ x: -470, y: -130, w: 540, rx: -.13, ry: -.5, d: 105, sway: 1, dir: -1, tags: 0 })],
     canvas:   [P({ x: 330, y: -70, w: 900, frame: 0 }),
                P({ x: 380, y: -70, w: 640, rx: -.15, ry: .78, d: 120, sway: .5 }),
                P({ x: 360, y: -70, w: 600, rx: -.2, ry: 1.0, d: 165, sway: 1 })],
@@ -201,7 +201,7 @@ const GL = (() => {
                P({ x: -400, y: -130, w: 620, rx: -.16, ry: .8, d: 150, subj: 0, bg: 0, grid: 1, prune: 1, seq: 1, frame: 0 })],
     close:    [P({ x: 470, y: -60, w: 620, rx: -.13, ry: -.5, d: 115, sway: 1, dir: -1, tags: 0 })],
   };
-  // The closing slide replays the pruning by itself, in a slow loop: the subjects, then their token grids, the transparent
+  // The title and closing slides replay the pruning by themselves, in a slow loop: the subjects, then their token grids, the transparent
   // tokens fall away, the kept ones hold, and the subjects come back. Seconds within one loop:
   const LOOP = { period: 13, tokens: 3.5, prune: 5, back: 10.5 };
   let sName = '', ct = 0;
@@ -225,7 +225,7 @@ const GL = (() => {
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now; if (!STILL) t += dt;
-    if (sName === 'close' && !STILL) {
+    if ((sName === 'close' || sName === 'title') && !STILL) {
       ct += dt; const u = ct % LOOP.period, tok = u > LOOP.tokens && u < LOOP.back;
       tgt.subj = tgt.bg = tok ? 0 : 1; tgt.grid = tok ? 1 : 0;
       if (u > LOOP.prune && u < LOOP.back) tgt.prune = 1;
@@ -272,7 +272,7 @@ const GL = (() => {
     renderer.setSize(1920, 1080, false); dirty = 3;
   }
   requestAnimationFrame(frame);
-  return { go, resize, ok: true, kept, total: PER * N, replay() { if (XR) XR.replay(); if (sName === 'close') ct = LOOP.tokens - .3; dirty = 3; } };
+  return { go, resize, ok: true, kept, total: PER * N, replay() { if (XR) XR.replay(); if (sName === 'close' || sName === 'title') ct = LOOP.tokens - .3; dirty = 3; } };
 })();
 
 /* ───────────────────────────── slide content that is built from data ───────────────────────────── */
