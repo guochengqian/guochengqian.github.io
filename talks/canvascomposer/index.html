@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CanvasComposer · SIGGRAPH Asia 2026</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<!--
+  CanvasComposer: Personalized Group Photo Generation via a Multi-Reference Canvas
+  SIGGRAPH Asia 2026 · Technical Papers · session "Image Generation" · Fri 4 Dec 2026, 10:40-11:45 · MR 304/305, KLCC · talk 5 of 6 · 10 minutes
+
+  Open this file in Chrome (double-click works, no server needed).
+  Keys: right/space/PageDown next · left/PageUp back · F fullscreen · N notes · P presenter window · O overview · C clock · T reset timer · B black · ? help
+  Each <section class="slide"> is one slide. data-step="n" reveals an element at step n; data-until="m" hides it again after step m.
+  Speaker notes live in <aside class="notes"> inside each slide.
+-->
+<div id="stage" tabindex="0" aria-label="The presentation">
+<canvas id="gl"></canvas>
+<div id="jtags" aria-hidden="true"><span>j = 1</span><span>j = 2</span><span>j = 3</span><span>j = 4</span></div>
+
+<!-- 1 ─────────────────────────────────────────────── title -->
+<section class="slide s-title" id="title" data-title="CanvasComposer" data-gl="title" data-chrome="off">
+  <div class="brand">
+    <img class="sa" src="assets/logo/sa26.png" alt="SIGGRAPH Asia 2026, Kuala Lumpur">
+    <div class="sess">Technical Papers · Image Generation<br>Friday 4 December 2026 · 10:40–11:45<br>MR 304/305, Level 3 · KLCC, Kuala Lumpur</div>
+  </div>
+  <h1>CanvasComposer</h1>
+  <p class="sub">Personalized Group Photo Generation via a <em>Multi-Reference Canvas</em></p>
+  <!-- right column: the input (the 3D multi-reference canvas, drawn by deck.js) and, below it, the real output for that canvas -->
+  <p class="tag" style="left:96px;top:424px"><b>input</b> · one RGBA image per subject</p>
+  <p class="cap abs" style="left:846px;top:566px;width:290px;font-size:23px;line-height:1.3;font-style:italic;text-align:center">“Group selfie of three girls posing with a snowman.”</p>
+  <div class="arrow" style="left:866px;top:672px;width:244px"></div>
+  <p class="tag" style="left:1160px;top:424px"><b>output</b> · one harmonized photo</p>
+  <img class="abs" style="left:1160px;top:468px;width:664px;border-radius:8px" src="assets/img/fig1-output.jpg" alt="Generated group photo">
+  <p class="authors"><b>Gordon Guocheng Qian</b><sup>*1</sup>, Ruihang Zhang<sup>*1,2</sup>, Tsai-Shien Chen<sup>1,3</sup>, Yusuf Dalva<sup>1,4</sup>, Anujraaj Goyal<sup>1</sup>, Willi Menapace<sup>1</sup>, Ivan Skorokhodov<sup>1</sup>, Meng Dong<sup>1</sup>, Arpit Sahni<sup>1</sup>, Daniil Ostashev<sup>1</sup>, Ju Hu<sup>1</sup>, Mukesh Singhal<sup>3</sup>, Sergey Tulyakov<sup>1</sup>, Kuan-Chieh Jackson Wang<sup>1</sup></p>
+  <div class="affil"><img src="assets/logo/snap.png" alt=""><span><sup>1</sup>Snap Inc.&nbsp;&nbsp; <sup>2</sup>University of Toronto&nbsp;&nbsp; <sup>3</sup>UC Merced&nbsp;&nbsp; <sup>4</sup>Virginia Tech&nbsp;&nbsp; <sup>*</sup>equal contribution</span></div>
+  <aside class="notes">[0:00 · 30 s]
+Hi everyone, I'm Gordon. This is CanvasComposer, joint work with my colleagues at Snap, the University of Toronto, UC Merced and Virginia Tech.
+The task: you give us photos of several people, and we generate one group photo of all of them together. What you see floating on the right is our input: every person stays on their own transparent image. That is the whole idea, and the next ten minutes explain why it matters.</aside>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────── problem -->
+<section class="slide" id="problem" data-title="Personalization is social">
+  <p class="kicker"><b>01</b> · The problem</p>
+  <h2>Personalization is social. <em>Four people</em> is where it breaks.</h2>
+  <div class="trio">
+    <figure><img src="assets/img/fig2-uniportrait.jpg" alt=""><figcaption>UniPortrait <span>5 people</span></figcaption></figure>
+    <figure><img src="assets/img/fig2-omnigen2.jpg" alt=""><figcaption>OmniGen2 <span>3 people</span></figcaption></figure>
+    <figure class="ours" data-step="1"><img src="assets/img/fig2-ours.jpg" alt=""><figcaption>CanvasComposer <span>4 people</span></figcaption></figure>
+  </div>
+  <aside class="notes">[0:30 · 45 s]
+Personalization started with one identity. But the photos people actually want are social: me with my friends, my family.
+So we ask for four specific people. These are two strong recent methods given the same four references. On the left we get five people: one identity is duplicated. In the middle only three: one is dropped. Swapped and blended faces are just as common.
+[CLICK] Same references with our method: four people, each one recognisable.</aside>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────── why -->
+<section class="slide" id="why" data-title="Why it breaks">
+  <p class="kicker"><b>02</b> · Why it breaks</p>
+  <h2>Limitations of <em>Prior Art</em></h2>
+  <div class="fig" style="left:150px;top:300px;width:1620px;height:648px"><img src="assets/img/limits.jpg" alt="Existing methods encode each reference into tokens, concatenate them, and steer the result with text only; tokens grow linearly with subjects."></div>
+  <aside class="notes">[1:15 · 40 s]
+Why does this happen? Existing methods encode each reference into a block of tokens, concatenate the blocks, and hand them to the diffusion model.
+Three problems. One: the model has to guess which block belongs to which person in the picture, and that binding gets ambiguous as people are added. Two: the only control you have is the text prompt. Three: cost grows linearly, four people means four times the tokens.</aside>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────── idea: the app -->
+<section class="slide" id="idea" data-title="Compose it yourself">
+  <p class="kicker"><b>03</b> · Our idea</p>
+  <h2 style="max-width:640px">Let people <em>compose</em> the photo, like in a design tool.</h2>
+  <p class="lede" style="max-width:600px">Drop each person on a canvas. Move and resize them. Add a background if you like. Then describe the scene.</p>
+  <div class="screen" style="left:776px;top:206px;width:1048px;height:668px"><video src="assets/video/app.mp4" muted loop playsinline preload="auto" style="object-position:38% 50%"></video></div>
+  <p class="src" style="left:776px;bottom:150px">Recording of our interactive demo.</p>
+  <aside class="notes">[1:55 · 35 s]
+Our starting point is different. Instead of handing the model a bag of reference images, let the user compose. This is a recording of our demo: you drop each person on a canvas, drag them, resize them, optionally add a background, and type a prompt. It feels like a design tool.
+The model then turns that rough arrangement into one coherent photo.</aside>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────── interactive personalization -->
+<section class="slide" id="paradigm" data-title="Interactive personalization">
+  <p class="kicker"><b>03</b> · Interactive personalization</p>
+  <h2>The layout is yours. The harmonized photo is the model's.</h2>
+  <div class="fig" style="left:96px;top:330px;width:1728px;height:432px"><video src="assets/video/teaser.mp4" muted playsinline preload="auto" data-hold data-rate="2"></video></div>
+  <div class="steps4" style="top:800px">
+    <div><i>01</i><b>Background</b>optional</div>
+    <div><i>02</i><b>Place and resize</b>full body, portrait or just a head</div>
+    <div><i>03</i><b>Multi-reference canvas</b>what the model actually receives</div>
+    <div><i>04</i><b>One group photo</b>poses and lighting follow the prompt</div>
+  </div>
+  <aside class="notes">[2:30 · 40 s]
+Here is the full loop. Pick a background, that is optional. Place and resize the subjects: full bodies, portraits or just cropped heads, and here one of them is a snowman.
+Step three is the important one: what the model receives is not a flattened collage, it is this stack, which we call the multi-reference canvas.
+The output is a single image: "group selfie of three girls posing with a snowman". Notice the poses and the lighting changed: this is generation, not pasting.</aside>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────── multi-reference canvas (WebGL) -->
+<section class="slide" id="canvas" data-title="Multi-reference canvas" data-gl="canvas" data-steps="2">
+  <p class="kicker"><b>04</b> · Multi-reference canvas</p>
+  <h2 data-step="0" data-until="0" class="swap abs" style="top:140px;left:96px">A flat collage <em>throws pixels away</em>.</h2>
+  <h2 data-step="1" class="swap abs" style="top:140px;left:96px">Keep every subject on its <em>own RGBA image</em>.</h2>
+  <img class="fallback abs" style="left:700px;top:440px;width:1124px" src="assets/img/pipeline.jpg" alt="">
+
+  <div class="stat" data-step="0" data-until="0" style="left:96px;top:420px;width:400px"><b class="red" id="occ-a">36%</b>of the snowman is covered in this layout</div>
+  <div class="stat" data-step="0" data-until="0" style="left:96px;top:640px;width:400px"><b class="red" id="occ-b">43%</b>of this girl is covered, and has to be hallucinated</div>
+
+  <div data-step="1" class="abs" style="left:96px;top:360px;width:560px">
+    <p class="eq">L = { <i>l</i><sub>1</sub>, …, <i>l</i><sub>N</sub> }</p>
+    <ul class="list" style="margin-top:36px">
+      <li><b>RGB</b> carries the appearance</li>
+      <li><b>Alpha</b> marks the valid region</li>
+      <li data-step="2"><b>Nothing is lost</b> where subjects overlap</li>
+      <li data-step="2"><b>No fixed order</b>: the index only tells elements apart</li>
+    </ul>
+  </div>
+  <p class="src">Subjects, background and layout from the paper's Fig. 1. Coverage is measured on this layout.</p>
+  <aside class="notes">[3:10 · 55 s]
+Why not just flatten the canvas into one collage image and condition on that? Because a collage throws pixels away. In this layout more than a third of the snowman and over forty percent of this girl are covered. The model has to invent what it cannot see, and identity suffers.
+[CLICK] So we don't flatten. Every subject stays on its own RGBA image, the size of the canvas. RGB carries appearance, alpha says where the subject is.
+[CLICK] Nothing is lost under overlap: you can see the hidden parts are still there. And there is no depth order to specify, the index only keeps elements apart.</aside>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────── pipeline (WebGL) -->
+<section class="slide" id="pipeline" data-title="Tokens, pruning, DiT" data-gl="pipeline" data-steps="2">
+  <p class="kicker"><b>05</b> · From canvas to tokens</p>
+  <h2 data-step="0" data-until="0" class="swap abs" style="top:140px;left:96px">Tag every token with <em>which element</em> it came from.</h2>
+  <h2 data-step="1" data-until="1" class="swap abs" style="top:140px;left:96px">Then drop every token that is <em>transparent</em>.</h2>
+  <h2 data-step="2" class="swap abs" style="top:140px;left:96px">Cost follows <em>content</em>, not head count.</h2>
+  <img class="fallback abs swap" data-step="0" data-until="1" style="left:96px;top:500px;width:940px" src="assets/img/pipeline.jpg" alt="">
+
+  <div data-step="0" data-until="0" class="swap abs" style="left:1090px;top:390px;width:734px">
+    <p class="eq">pos = [ <i>j</i>, x, y ]</p>
+    <ul class="list" style="margin-top:36px">
+      <li><b>j</b> = which canvas element; j = 0 is the image being denoised</li>
+      <li><b>x, y</b> = where it sits on the canvas</li>
+      <li>Reuses FLUX Kontext's <b>3D RoPE</b>: no adapter, no extra attention branch</li>
+    </ul>
+  </div>
+
+  <div data-step="1" data-until="1" class="swap abs" style="left:1090px;top:390px;width:734px">
+    <div class="stat" style="position:static"><b class="blue"><span id="tok">16,384</span></b>conditioning tokens for four people</div>
+    <ul class="list" style="margin-top:44px">
+      <li><b>Transparent latent pruning</b>: keep a token only where alpha &gt; 0.5</li>
+      <li><b>Over 85% fewer</b> tokens: 16,384 → 2,200</li>
+    </ul>
+  </div>
+
+  <div data-step="2" class="swap">
+    <p class="tag" style="left:150px;top:330px"><b>conditioning tokens</b> · only what is visible</p>
+    <p class="tag" style="left:150px;top:660px"><b>noisy latents</b> · j = 0</p>
+    <div class="brace" style="left:704px;top:366px;height:572px"></div>
+    <div class="arrow" style="left:740px;top:651px;width:100px"></div>
+    <div class="box" style="left:862px;top:512px;width:280px;height:280px">Diffusion<br>Transformer<small>frozen FLUX Kontext<br>+ LoRA, rank 512</small></div>
+    <div class="arrow" style="left:1164px;top:651px;width:64px"></div>
+    <figure class="fig" style="left:1252px;top:493px;width:572px;height:318px;margin:0"><img src="assets/img/fig1-output.jpg" alt="" style="border-radius:6px"></figure>
+    <p class="cap abs" style="left:1252px;top:824px;width:572px;font-size:22px;font-style:italic">“Group selfie of three girls posing with a snowman.”</p>
+    <div class="stat" style="left:862px;top:886px;width:962px;display:flex;gap:40px;align-items:center"><b style="font-size:60px;white-space:nowrap">91.8 s → <span style="color:var(--blue)">21.2 s</span></b><span style="font-size:24px;line-height:1.3">per image on the 4P benchmark:<br>without pruning → with pruning</span></div>
+  </div>
+  <p class="src">Token grids are drawn coarser than the real latent grid. Token counts and latency: 4P benchmark averages, Table 2.</p>
+  <aside class="notes">[4:05 · 70 s]
+How does this go into a diffusion transformer? Each element is encoded by the VAE into a grid of tokens. Every token gets a position: x and y on the canvas, plus an index j saying which element it came from. j equals zero is the image being denoised. FLUX Kontext already has this 3D RoPE interface, so we add no adapter and no new attention branch.
+[CLICK] Most of each grid is empty. So we simply drop every token whose alpha is transparent. For four people that takes us from sixteen thousand conditioning tokens to about twenty-two hundred, over 85 percent fewer.
+[CLICK] What is left is concatenated with the noisy latents and goes through the frozen model with a LoRA. Sequence length now depends on how much content is on the canvas, not on how many people. Latency drops from 92 seconds to 21.</aside>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────── training -->
+<section class="slide" id="training" data-title="Cross-reference training" data-steps="1" data-gl="training">
+  <p class="kicker"><b>06</b> · Training</p>
+  <h2 data-step="0" data-until="0" class="swap abs" style="top:140px;left:96px">Train on cut-outs of the target, and the model learns to <em>paste</em>.</h2>
+  <h2 data-step="1" class="swap abs" style="top:140px;left:96px">So take every subject from a <em>different photo</em> of the same scene.</h2>
+  <!-- step 1, left half: a three.js scene (deck.js, XR). The source photos come apart into segments, one segment per
+       element is sampled and fitted to the target's boxes on the canvas. The static figure is the no-WebGL fallback. -->
+  <div class="fig fallback" data-step="1" style="left:96px;top:400px;width:897px;height:514px"><img src="assets/img/crossref-ours.jpg" alt=""></div>
+  <p class="tag" data-step="1" style="left:96px;top:372px"><b>two photos of the same scene</b></p>
+  <p class="tag" data-step="1" style="left:560px;top:452px"><b>multi-reference canvas</b></p>
+  <p class="tag" data-step="1" style="left:560px;top:846px">one segment per element,<br>fitted to the target's boxes</p>
+  <div class="fig" style="left:993px;top:400px;width:833px;height:514px"><img src="assets/img/crossref-conventional.jpg" alt=""></div>
+  <p class="cap abs" data-step="1" style="left:96px;top:930px;width:860px"><b style="color:var(--blue)">Subject-wise cross-reference.</b> Pose and lighting never match the target, so the model must harmonize.</p>
+  <p class="cap abs" style="left:1050px;top:930px;width:776px"><b>Conventional.</b> Input pixels equal target pixels: copy-paste artifacts.</p>
+  <aside class="notes">[5:15 · 45 s]
+One more ingredient: training. The obvious way to build training data is to segment the people out of the target photo and ask the model to reproduce that photo. But then the input pixels are exactly the target pixels, and the model learns to paste, or to outpaint around them.
+[CLICK: the animation plays by itself, about 5 s; R replays it] Instead we use scenes with several photos of the same people: 32 million images in 6 million scenes. One photo is the target. We segment every other photo into background and people. Then each subject on the canvas is sampled from a different photo and fitted to its box in the target. Pose, expression and lighting no longer match, so the model has to learn to harmonize.</aside>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────── 4P results -->
+<section class="slide" id="results-4p" data-title="Results: four people" data-steps="1">
+  <p class="kicker"><b>07</b> · Results · four people</p>
+  <h2 style="max-width:none;font-size:66px;white-space:nowrap">All four show up as themselves, <em>where you placed them</em>.</h2>
+  <div class="cols" style="left:96px;top:292px;width:1692px;grid-template-columns:repeat(6,1fr)"><span>UniPortrait</span><span>ID-Patch</span><span>UNO</span><span>OmniGen2</span><b>Ours</b><span>Inputs (our canvas)</span></div>
+  <div class="rows" style="left:96px;top:328px;width:1728px;height:566px"><img src="assets/img/results-4p.jpg" alt="" data-shift="-50%"></div>
+  <div class="hl" style="left:1222px;top:324px;width:288px;height:574px"></div>
+  <p class="src">Baselines receive the individual reference images, as their input formats require. Two of four prompts shown per step.</p>
+  <aside class="notes">[6:00 · 40 s]
+Results, four people first. Baselines on the left, ours in the blue box, our input canvas on the far right.
+Look across a row: baselines drop people, duplicate them, or produce generic faces. Ours keeps all four identities, in the left-to-right order they were placed on the canvas, and follows the prompt: here "laughing, eating at a food truck".
+[CLICK] Two more prompts: reading at a table, shopping on a street. Note the inputs are rough head crops, and the output has full, natural bodies and interactions.</aside>
+</section>
+
+<!-- 10 ────────────────────────────────────────────── 2P / 1P -->
+<section class="slide" id="results-2p" data-title="Results: two people and one" data-steps="1">
+  <p class="kicker"><b>07</b> · Results · <span data-step="0" data-until="0" class="swap" style="position:absolute">two people</span><span data-step="1" class="swap">one person</span></p>
+  <h2 data-step="0" data-until="0" class="swap abs" style="top:140px;left:96px">Two people: <em>both</em> identities, one scene.</h2>
+  <h2 data-step="1" class="swap abs" style="top:140px;left:96px">One person: identity kept, <em>expression free</em>.</h2>
+  <div class="cols" style="left:96px;top:292px;width:1692px;grid-template-columns:repeat(8,1fr)"><span>UniPortrait</span><span>StoryMaker</span><span>ID-Patch</span><span>UNO</span><span>DreamO</span><span>OmniGen2</span><b>Ours</b><span>Inputs</span></div>
+  <div class="rows swap" data-step="0" data-until="0" style="left:96px;top:328px;width:1728px;height:640px"><img src="assets/img/results-2p.jpg" alt=""></div>
+  <div class="rows swap" data-step="1" style="left:96px;top:328px;width:1728px;height:656px"><img src="assets/img/results-1p.jpg" alt=""></div>
+  <div class="hl" style="left:1362px;top:324px;width:218px;height:658px"></div>
+  <aside class="notes">[6:40 · 35 s]
+Two people, against methods designed for exactly this setting. Others miss one identity, mix the two, or copy the reference rigidly. Ours keeps both and lets them interact.
+[CLICK] And a single person still works. The thing to look at is expression: baselines tend to copy the reference face as is. Ours smiles and laughs when the prompt says so, because of the cross-reference training.</aside>
+</section>
+
+<!-- 11 ────────────────────────────────────────────── numbers -->
+<section class="slide" id="numbers" data-title="Numbers" data-steps="1">
+  <p class="kicker"><b>08</b> · Numbers · four-person benchmark</p>
+  <h2>Best identity preservation. <span data-step="1" class="swap">And people <em>prefer it</em>.</span></h2>
+  <div class="chart" id="chart"></div>
+  <p class="src">128 FFHQ identities, 32 prompts, 1024 × 1024. Our aesthetics (HPSv3 12.5) and prompt alignment (VQAScore 0.840) stay competitive; best baselines reach 13.0 and 0.895.</p>
+  <aside class="notes">[7:15 · 40 s]
+Numbers on the four-person benchmark. Identity similarity, ArcFace, higher is better. We reach 0.53. The next best is Nano-Banana at 0.43, and the dedicated personalization methods are far lower. That includes recent image-editing models given the same composited canvas.
+Aesthetic quality and prompt alignment stay competitive; we are not the best there.
+[CLICK] Automatic metrics are noisy for identity, so we ran a pairwise user study. Ours is preferred over every baseline: above 90 percent against most, 69 against Qwen-Image-Edit, 61 against Nano-Banana.</aside>
+</section>
+
+<!-- 12 ────────────────────────────────────────────── ablation -->
+<section class="slide" id="ablation" data-title="Ablation">
+  <p class="kicker"><b>09</b> · What each piece buys</p>
+  <h2 style="max-width:590px;font-size:64px">Visual <em>Ablation Study</em></h2>
+  <div class="cols" style="left:758px;top:70px;width:1031px;grid-template-columns:repeat(5,1fr)"><span>Input</span><span>FLUX Kontext</span><span>w/o cross-ref</span><span>w/o canvas</span><b>Full model</b></div>
+  <div class="rows" style="left:724px;top:100px;width:1100px;height:630px"><img src="assets/img/ablation.jpg" alt="" style="margin-top:-30px"></div>
+  <ul class="list abs" style="left:96px;top:420px;width:560px">
+    <li><b>Without cross-reference training</b>: pasted heads, copied expressions</li>
+    <li><b>Without the canvas</b> (a flat collage): the red-boxed person loses identity and detail</li>
+  </ul>
+  <div class="stat" style="left:724px;top:764px;width:340px"><b class="blue">0.416</b>ArcFace under overlap,<br>multi-reference canvas</div>
+  <div class="stat" style="left:1092px;top:764px;width:320px"><b>0.164</b>ArcFace under overlap,<br>flat collage</div>
+  <div class="stat" style="left:1440px;top:764px;width:384px"><b style="font-size:46px;line-height:84px;white-space:nowrap">0.547 <span style="color:var(--faint)">vs</span> 0.525</b>without overlap<br>the two are close</div>
+  <p class="src">2P Overlap benchmark: both references centred in the same canvas region (Table 3).</p>
+  <aside class="notes">[7:55 · 35 s]
+Does each piece matter? Third column: without cross-reference training you get pasted heads and copied expressions. Fourth column: without the multi-reference canvas, a flat collage, look at the red boxes. The occluded person loses identity, and the pom-pom on the hat is gone.
+We built an overlap benchmark where two references sit on top of each other. Without overlap the two variants are close. With overlap the collage collapses to 0.16 while the canvas holds 0.42.</aside>
+</section>
+
+<!-- 13 ────────────────────────────────────────────── beyond -->
+<section class="slide" id="beyond" data-title="Beyond people">
+  <p class="kicker"><b>10</b> · The canvas takes more than people</p>
+  <h2>Objects and pets are just <em>more elements</em>.</h2>
+  <div class="cols" style="left:96px;top:262px;width:1728px;grid-template-columns:repeat(6,1fr)"><span>Input</span><b>Ours</b><span>Input</span><b>Ours</b><span>Input</span><b>Ours</b></div>
+  <div class="fig" style="left:96px;top:296px;width:1728px;height:499px"><img src="assets/img/beyond.jpg" alt=""></div>
+  <p class="cap abs" style="left:96px;top:832px;width:800px"><b>Beyond humans.</b> Trained only on human-centric data, yet a dog, a can or a teddy bear on the canvas is picked up and interacted with.</p>
+  <p class="cap abs" style="left:1000px;top:832px;width:824px"><b>A background is one more element.</b> Four people and a background are five elements; people lean on what is there, under matching light.</p>
+  <aside class="notes">[8:30 · 25 s]
+An element is just an RGBA image, so the canvas is not limited to people. We trained only on human data, yet a dog or a teddy bear on the canvas is picked up, and the person interacts with it.
+A background is one more element too, as in the demo.</aside>
+</section>
+
+<!-- 14 ────────────────────────────────────────────── limits -->
+<section class="slide" id="limits" data-title="Limitations">
+  <p class="kicker"><b>11</b> · Where it stops</p>
+  <h2>Three honest limits.</h2>
+  <div class="three">
+    <div><h3>More than four people</h3><p>Our training data is capped at four, and the base model itself miscounts beyond that.</p><p class="num">0.533 → 0.206 → 0.152<br><span>ArcFace at 4, 5 and 6 people</span></p></div>
+    <div><h3>Who stands in front</h3><p>The index separates elements; it is not a depth order. Occlusion in the output is decided by the base model.</p></div>
+    <div><h3>Scene reasoning</h3><p>Fitting people into a detailed background can fail, for example seating them properly on chairs.</p></div>
+  </div>
+  <aside class="notes">[8:55 · 20 s]
+Limitations. Beyond four people quality drops quickly: our data is capped at four and FLUX Kontext itself miscounts above four. We do not control who ends up in front in the output. And interactions that need real scene reasoning, like sitting on a specific chair, can fail.</aside>
+</section>
+
+<!-- 15 ────────────────────────────────────────────── close -->
+<section class="slide s-close" id="thanks" data-title="Thank you" data-gl="close" data-chrome="off">
+  <img class="sa" src="assets/logo/sa26.png" alt="SIGGRAPH Asia 2026">
+  <p class="kicker" style="margin-top:8px">CanvasComposer</p>
+  <h2>You compose the canvas. The model <em>makes the photo</em>.</h2>
+  <ul class="list take">
+    <li><b>Multi-reference canvas</b>: one RGBA image per subject, nothing lost under overlap</li>
+    <li><b>Transparent latent pruning</b>: over 85% fewer conditioning tokens</li>
+    <li><b>Cross-reference training</b>: harmonize, don't paste</li>
+  </ul>
+  <div class="links">
+    <figure class="qrc"><img src="assets/img/qr.svg" alt="QR code: project page"><b>Project page</b><span>snap-research.github.io/<br>canvascomposer</span></figure>
+    <figure class="qrc"><img src="assets/img/qr-x.svg" alt="QR code: X profile"><b>X / Twitter</b><span>@guocheng_qian</span></figure>
+    <figure class="qrc"><img src="assets/img/qr-xhs.svg" alt="QR code: Xiaohongshu profile"><b>小红书</b><span>Xiaohongshu</span></figure>
+  </div>
+  <p class="thanks">Thank you.<br>Questions?</p>
+  <aside class="notes">[9:15 · 15 s]
+To sum up: you compose the canvas, the model makes the photo. Separate RGBA images keep everything under overlap, pruning makes it cheap, cross-reference training makes it harmonize.
+Paper and results are at the first QR code; the other two are my X and Xiaohongshu. Thank you.</aside>
+</section>
+
+<div id="chrome"><img src="assets/logo/sa26-emblem.png" alt=""><span>SIGGRAPH ASIA 2026 · IMAGE GENERATION</span><span class="sp"></span><span>CANVASCOMPOSER</span><span id="pg"></span></div>
+<div id="bar"></div>
+</div>
+<div id="ui"></div>
+
+<script src="assets/three.iife.min.js"></script>
+<script src="assets/embedded.js"></script>
+<script src="assets/embedded-xr.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* CanvasComposer, SIGGRAPH Asia 2026. One fixed 1920x1080 stage, scaled to the window. */
+:root{
+  --bg:#ffffff; --ink:#14161c; --dim:#5b6270; --faint:#9aa1ad; --line:#e3e6eb;
+  --blue:#2f66d9; --blue-soft:#a9c7f0; --red:#e8392b; --yellow:#eecf12; --gray-mark:#8a93a3;
+  --panel:rgba(16,18,24,.94); --text:#f2f4f8;
+  --sans:'Geist',-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.idle{cursor:none}
+body.black #stage{visibility:hidden}
+body.black{background:#000}
+
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden;outline:none}
+#gl{position:absolute;inset:0;width:1920px;height:1080px;display:block;pointer-events:none}
+
+#jtags span{position:absolute;left:0;top:0;margin:-34px 0 0 2px;font:500 22px/1 var(--mono);color:var(--blue);opacity:0;white-space:nowrap;will-change:transform}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:92px 96px 0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .55s ease .08s,visibility 0s}
+.notes{display:none}
+.kicker{font:500 22px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 26px}
+.kicker b{color:var(--blue);font-weight:500}
+h1,h2,p{margin:0}
+h2{font-weight:620;font-size:72px;line-height:1.08;letter-spacing:-.025em;max-width:1500px;text-wrap:balance}
+h2 em,h1 em,.sub em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%)}
+.lede{font-size:36px;line-height:1.32;color:var(--dim);margin-top:26px;max-width:1300px;text-wrap:pretty}
+.lede b,.cap b{color:var(--ink);font-weight:600}
+.cap{font-size:28px;line-height:1.35;color:var(--dim);text-wrap:pretty}
+.mono{font-family:var(--mono)}
+.src{position:absolute;left:96px;bottom:78px;font:400 20px/1.3 var(--mono);color:var(--faint)}
+
+/* step reveals */
+[data-step]{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+[data-step].on{opacity:1;transform:none;pointer-events:auto}
+[data-step].swap{transform:none}
+.abs{position:absolute}
+
+/* ---------- footer chrome ---------- */
+#chrome{position:absolute;left:96px;right:96px;bottom:26px;height:34px;display:flex;align-items:center;gap:14px;font:500 18px/1 var(--mono);letter-spacing:.06em;color:var(--faint);transition:opacity .4s}
+#chrome img{height:32px;width:auto}
+#chrome .sp{flex:1}
+#chrome.hide{opacity:0}
+#bar{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--yellow);transition:width .5s ease}
+
+/* ---------- 1 title ---------- */
+.s-title{padding-top:70px}
+.s-title .brand{display:flex;align-items:center;gap:28px;height:92px}
+.s-title .brand img.sa{height:92px}
+.s-title .brand .sess{font:500 20px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-left:2px solid var(--line);padding-left:28px}
+.s-title h1{font-weight:660;font-size:118px;line-height:1;letter-spacing:-.04em;margin-top:44px}
+.s-title .sub{font-size:42px;line-height:1.2;font-weight:450;letter-spacing:-.015em;margin-top:18px;white-space:nowrap}
+.s-title .authors{position:absolute;left:96px;bottom:92px;width:1728px;font-size:24px;line-height:1.5;color:var(--dim);text-wrap:balance}
+.s-title .authors b{color:var(--ink);font-weight:620}
+.s-title .authors sup{font-size:.62em;color:var(--faint);margin-left:1px}
+.s-title .affil{position:absolute;left:96px;bottom:44px;display:flex;align-items:center;gap:14px;font:500 19px/1 var(--mono);letter-spacing:.04em;color:var(--dim)}
+.s-title .affil img{height:34px;border-radius:8px;background:#fffc00}
+.s-title .affil sup{color:var(--faint)}
+.fallback{display:none!important}
+body.no-gl .fallback{display:block!important}
+
+/* ---------- 2 problem ---------- */
+.trio{position:absolute;left:96px;right:96px;top:390px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.trio figure{margin:0}
+.trio img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.trio figcaption{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-size:30px;font-weight:560}
+.trio figcaption span{font:500 22px/1 var(--mono);color:var(--dim)}
+.trio .ours figcaption{color:var(--blue)} .trio .ours figcaption span{color:var(--blue)}
+.trio .ours img{outline:6px solid var(--blue);outline-offset:0}
+
+/* ---------- generic figure ---------- */
+.fig{position:absolute;display:block}
+.fig img,.fig video{display:block;width:100%;height:100%}
+
+/* ---------- 4/5 videos ---------- */
+.screen{position:absolute;border-radius:18px;overflow:hidden;background:#060b12;box-shadow:0 30px 80px -20px rgba(20,22,28,.45),0 0 0 1px rgba(20,22,28,.12)}
+.screen video{display:block;width:100%;height:100%;object-fit:cover}
+.steps4{position:absolute;left:96px;right:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.steps4 div{font-size:27px;line-height:1.3;color:var(--dim);border-top:3px solid var(--line);padding-top:18px}
+.steps4 b{display:block;color:var(--ink);font-weight:600;font-size:30px;margin-bottom:6px}
+.steps4 i{font:500 20px/1 var(--mono);font-style:normal;color:var(--blue);display:block;margin-bottom:12px;letter-spacing:.1em}
+
+/* ---------- 6/7 WebGL slides ---------- */
+.stat{position:absolute;font-size:30px;line-height:1.3;color:var(--dim)}
+.stat b{display:block;font:600 84px/1 var(--sans);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat b.red{color:var(--red)} .stat b.blue{color:var(--blue)}
+.eq{font:500 46px/1.2 var(--mono);letter-spacing:-.01em;color:var(--ink)}
+.eq i{font-style:normal;color:var(--blue)}
+.list{list-style:none;margin:0;padding:0;font-size:31px;line-height:1.34;color:var(--dim)}
+.list li{padding:15px 0 15px 30px;border-top:2px solid var(--line);position:relative;text-wrap:pretty}
+.list li::before{content:"";position:absolute;left:0;top:29px;width:12px;height:12px;background:var(--blue)}
+.list li b{color:var(--ink);font-weight:600}
+.box{position:absolute;border:3px solid var(--ink);border-radius:14px;display:grid;place-content:center;text-align:center;font-size:30px;font-weight:600;line-height:1.25;background:#fff}
+.box small{display:block;font:500 20px/1.35 var(--mono);color:var(--dim);margin-top:10px;font-weight:500}
+.arrow{position:absolute;height:3px;background:var(--ink)}
+.arrow::after{content:"";position:absolute;right:-2px;top:-8px;border-left:16px solid var(--ink);border-top:9.5px solid transparent;border-bottom:9.5px solid transparent}
+.tag{position:absolute;font:500 21px/1.3 var(--mono);color:var(--dim);letter-spacing:.02em}
+.tag b{color:var(--ink);font-weight:500}
+.brace{position:absolute;width:16px;border:3px solid var(--ink);border-left:0;border-radius:0 6px 6px 0}
+
+/* ---------- results ---------- */
+.cols{position:absolute;display:grid;font:500 21px/1 var(--mono);color:var(--dim);text-align:center}
+.cols b{color:var(--blue);font-weight:600}
+.rows{position:absolute;overflow:hidden}
+.rows img{display:block;width:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.hl{position:absolute;border:5px solid var(--blue);border-radius:4px;pointer-events:none}
+
+/* ---------- 11 numbers ---------- */
+.chart{position:absolute;left:96px;top:330px;width:1728px}
+.chart .head,.chart .row{display:grid;grid-template-columns:330px 1fr 1fr;column-gap:56px;align-items:center}
+.chart .head{font:500 21px/1.3 var(--mono);color:var(--dim);padding-bottom:16px;border-bottom:2px solid var(--line);margin-bottom:10px;align-items:end}
+.chart .head b{display:block;color:var(--ink);font:600 28px/1.2 var(--sans);margin-bottom:4px}
+.chart .row{height:58px;font-size:27px}
+.chart .row .n{color:var(--ink);font-weight:500}
+.chart .row.ours .n{font-weight:680}
+.chart .tr{display:flex;align-items:center;gap:14px;height:100%}
+.chart .b{height:30px;border-radius:0 4px 4px 0;background:var(--gray-mark);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1);flex:none}
+.chart .ours .b{background:var(--blue)}
+.chart .v{font:500 24px/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chart .ours .v{font-weight:700}
+.chart .row:hover{background:#f5f6f8}
+.chart .ref{font:500 22px/1 var(--mono);color:var(--faint)}
+/* 50% in the user study = a tie. Column 3 starts at 330 + 56 + 643 + 56 = 1085 px; 50% of the 500 px scale is 250 px further */
+.chart .tie{position:absolute;left:1334px;top:86px;bottom:0;border-left:3px dashed var(--ink);opacity:0;transform:none}
+.chart .tie.on{opacity:.7}
+.chart .tie span{position:absolute;left:14px;top:14px;font:500 22px/1 var(--mono);color:var(--ink);white-space:nowrap;font-style:normal}
+
+/* ---------- 14 limits ---------- */
+.three{position:absolute;left:96px;right:96px;top:380px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.three>div{border-top:4px solid var(--ink);padding-top:26px}
+.three h3{margin:0 0 18px;font-size:46px;font-weight:620;letter-spacing:-.015em;line-height:1.15}
+.three p{font-size:33px;line-height:1.36;color:var(--dim);text-wrap:pretty}
+.three .num{font:500 34px/1.4 var(--mono);color:var(--ink);margin-top:30px;font-variant-numeric:tabular-nums}
+.three .num span{color:var(--dim);font-size:22px}
+
+/* ---------- 15 close ---------- */
+.s-close h2{font-size:70px;max-width:960px}
+.s-close .take{position:absolute;left:96px;top:392px;width:860px}
+.s-close .links{position:absolute;left:96px;bottom:66px;display:flex;align-items:flex-start;gap:44px}
+.qrc{margin:0;min-width:180px}
+.qrc span{white-space:nowrap}
+.qrc img{display:block;width:170px;height:170px;margin-bottom:14px}
+.qrc b{display:block;font:620 25px/1.2 var(--sans),'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink)}
+.qrc span{display:block;font:500 17px/1.35 var(--mono);color:var(--dim);margin-top:4px}
+.s-close .thanks{position:absolute;left:1180px;bottom:84px;font-size:56px;font-weight:640;letter-spacing:-.025em;line-height:1.1}
+.s-close .sa{position:absolute;right:96px;top:70px;height:92px}
+
+/* ---------- presenter UI (never part of the picture unless asked for) ---------- */
+#ui{position:fixed;inset:0;pointer-events:none;font:15px/1.5 var(--sans);color:var(--text);z-index:10}
+#ui>*{pointer-events:auto}
+.notesbar{position:absolute;left:0;right:0;bottom:0;padding:18px 28px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:start}
+.notesbar p{margin:0;max-width:86ch;font-size:19px;line-height:1.5;white-space:pre-line}
+.notesbar .meta{color:#a4abb8;font:500 18px/1.6 var(--mono);text-align:right;white-space:nowrap}
+.notesbar .meta b{color:#fff;font-size:30px;font-weight:500}
+.notesbar .meta b.over{color:#ff7a6b}
+.over{position:absolute;inset:0;background:rgba(12,13,17,.97);overflow:auto;padding:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:8px}
+.over .th{aspect-ratio:16/9;background:#fff;color:#14161c;padding:16px;font:600 19px/1.2 var(--sans);letter-spacing:-.01em;outline:3px solid transparent;outline-offset:3px;display:flex;align-items:flex-end}
+.over button:hover .th,.over button:focus-visible .th,.over button[aria-current=true] .th{outline-color:var(--yellow)}
+.over span{color:#a4abb8;font:500 14px/1 var(--mono)}
+.help{position:absolute;right:24px;bottom:24px;background:var(--panel);padding:18px 22px;display:grid;grid-template-columns:auto auto;gap:4px 20px;font-size:15px}
+.help b{font:500 14px/1.6 var(--mono)}.help span{color:#a4abb8}
+.toast{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:var(--panel);padding:8px 16px;font-size:14px;transition:opacity .4s}
+.clock{position:absolute;right:14px;top:10px;font:500 15px/1 var(--mono);color:#9aa1ad;background:rgba(255,255,255,.85);padding:5px 8px;border-radius:4px}
+.clock.over{color:#e8392b}
+
+/* still mode (screenshots, PDF backup): no motion */
+body.still *{transition:none!important;animation:none!important}
