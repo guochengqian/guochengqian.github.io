@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helix4D · NeurIPS 2026 Oral</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<!--
+  Helix4D: Complex 4D Mesh Generation — NeurIPS 2026 oral, research deep dive.
+  Gordon Qian (钱国成) · ByteDance San Jose · arXiv:2605.26109
+  Rebuilt from helix4d_18slides_research_deep_dive.html in the style of the CanvasComposer and EgoPlay decks.
+
+  Open this file in Chrome (double-click works, no server needed).
+  Keys: right/space/PageDown next · left/PageUp back · F fullscreen · N notes · P presenter window · O overview
+        C clock · T reset timer · R replay clips · M sound · 1 2 3 comparison example · B black · ? help
+  Each <section class="slide"> is one slide. data-step="n" reveals an element at step n; data-until="m" hides it
+  again after step m. Speaker notes live in <aside class="notes"> inside each slide.
+  ?still in the URL freezes every animation, for screenshots and the PDF backup.
+-->
+<div id="stage" tabindex="0" aria-label="The presentation">
+
+<!-- 1 ─────────────────────────────────────────────── title -->
+<section class="slide s-title" id="title" data-title="Helix4D" data-chrome="off">
+  <img class="title-art" src="assets/diagrams/helix4d-figure1.png" alt="" aria-hidden="true">
+  <div class="scrim"></div>
+  <div class="brand">
+    <img class="np" src="assets/neurips-logo.svg" alt="NeurIPS 2026" width="190" height="85">
+    <div class="sess">NeurIPS 2026 · Oral<br>Research deep dive · Peking<br>arXiv:2605.26109</div>
+  </div>
+  <h1>Helix4D</h1>
+  <p class="sub"><em>Complex 4D mesh generation</em> from a single video</p>
+  <p class="by">Presented by <b>Gordon Qian <span>(钱国成)</span></b> · Researcher @ ByteDance San Jose</p>
+  <div class="qrs">
+    <figure class="qrc sm">
+      <a href="https://snap-research.github.io/helix4d/" target="_blank" rel="noopener noreferrer"><img src="assets/qr-helix4d.svg" alt="QR code: the Helix4D project page" width="152" height="152"></a>
+      <b>Project page</b><span>snap-research.github.io/helix4d</span>
+    </figure>
+    <figure class="qrc sm">
+      <a href="https://guochengqian.github.io/" target="_blank" rel="noopener noreferrer"><img src="assets/qr-homepage.svg" alt="QR code: guochengqian.github.io" width="152" height="152"></a>
+      <b>My homepage</b><span>guochengqian.github.io</span>
+    </figure>
+  </div>
+  <p class="authors">Jiraphon Yenphraphai<sup>1,2</sup>, Jianqi Chen<sup>2,3</sup>, Jian Wang<sup>1</sup>, <b>Gordon Qian</b><sup>1</sup>, Sergey Tulyakov<sup>1</sup>, Rameen Abdal<sup>1</sup>, Raymond A. Yeh<sup>2</sup>, Peter Wonka<sup>1,3</sup>, Chaoyang Wang<sup>1</sup></p>
+  <p class="affil"><sup>1</sup>Snap&nbsp;&nbsp;&nbsp;<sup>2</sup>Purdue University&nbsp;&nbsp;&nbsp;<sup>3</sup>KAUST</p>
+  <aside class="notes">[0:00 · 25 s]
+Hi everyone, I'm Gordon. This is Helix4D: generating a complex, animated 4D mesh from one monocular video.
+What you see below are real outputs: a ship coming apart, a helmet, a fish inside a glass bottle — thin structures, real materials, transparency, and interior geometry, all moving over time.
+The talk is in three parts: why this is hard, the four design choices that make it work, and what the numbers say. Then a short demo of a second project, Code Video Model.</aside>
+</section>
+
+<!-- 2 ─────────────────────────────────────────────── prior work -->
+<section class="slide" id="prior" data-title="Prior video-to-4D">
+  <p class="kicker"><b>01</b> · Background · prior video-to-4D</p>
+  <h2 style="max-width:1360px">Strong on rigid, simple objects. <em>Complex</em> ones still break it.</h2>
+  <div class="cases" style="left:96px;top:342px">
+    <span>example</span>
+    <button type="button" data-case="11" aria-pressed="true"><i>1</i>Fish in glass</button>
+    <button type="button" data-case="a306e2ee" aria-pressed="false"><i>2</i>Breaking ship</button>
+    <button type="button" data-case="05" aria-pressed="false"><i>3</i>Robot in glass</button>
+  </div>
+  <div class="vgrid" style="left:96px;top:434px;width:1270px;grid-template-columns:repeat(3,390px);gap:50px">
+    <figure class="vcard">
+      <figcaption class="who"><b>Input video</b>reference</figcaption>
+      <div class="shot"><video data-method="input" data-src="assets/media/input-11.mp4" data-rate="0.5" poster="assets/media/input-11.jpg" muted loop playsinline preload="none" aria-label="Input video: fish in glass example"></video></div>
+      <p>Monocular, object-centric video</p>
+    </figure>
+    <figure class="vcard">
+      <figcaption class="who"><b>Mesh4D</b>mesh + motion</figcaption>
+      <div class="shot"><video data-method="mesh4d_rgb" data-src="assets/media/mesh4d_rgb-11.mp4" data-rate="0.25" poster="assets/media/mesh4d_rgb-11.jpg" muted loop playsinline preload="none" aria-label="Mesh4D: fish in glass example"></video></div>
+      <p>Canonical mesh + dense deformation</p>
+    </figure>
+    <figure class="vcard">
+      <figcaption class="who"><b>SS4D</b>joint 4D</figcaption>
+      <div class="shot"><video data-method="ss4d_rgb" data-src="assets/media/ss4d_rgb-11.mp4" data-rate="0.5" poster="assets/media/ss4d_rgb-11.jpg" muted loop playsinline preload="none" aria-label="SS4D: fish in glass example"></video></div>
+      <p>Structured spacetime latents</p>
+    </figure>
+  </div>
+  <div class="abs" style="left:1474px;top:434px;width:350px">
+    <p class="panel-head">What is left over</p>
+    <ul class="list sm">
+      <li><b>Topology</b> that changes over time</li>
+      <li><b>Materials</b>, not just coloured surfaces</li>
+      <li><b>Transparency</b></li>
+      <li><b>Inner surfaces</b> behind the outer shell</li>
+    </ul>
+  </div>
+  <p class="src">Published results of Mesh4D (arXiv:2601.05251) and SS4D (arXiv:2512.14284) on our inputs. Clips are slowed down; press 1–3 for another example.</p>
+  <aside class="notes">[0:25 · 45 s]
+Video-to-4D has come a long way. Give a recent method a monocular video and it gives you a moving mesh.
+These are two strong ones on the same input. Mesh4D keeps a canonical mesh and deforms it, SS4D generates spacetime latents jointly. Both are convincing on rigid, closed, simple shapes.
+Now look at what happens here: the glass is opaque or gone, the fish inside is lost, thin parts break up, and topology changes over time are smeared out.
+[Press 2 or 3 for the breaking ship and the robot.]
+So four things stay unsolved: changing topology, real materials, transparency, and anything behind the outer shell.</aside>
+</section>
+
+<!-- 3 ─────────────────────────────────────────────── TRELLIS.2 -->
+<section class="slide" id="trellis" data-title="TRELLIS.2 priors">
+  <p class="kicker"><b>02</b> · Motivation · from strong 3D priors</p>
+  <h2 style="max-width:1728px">A stronger 3D starting point: <em>TRELLIS.2</em>.</h2>
+  <div class="vgrid" style="left:96px;top:300px;width:1728px;grid-template-columns:repeat(3,424px);gap:72px">
+    <figure class="vcard">
+      <figcaption class="who"><b>Transparency + inner surfaces</b></figcaption>
+      <div class="shot"><video data-src="assets/media/trellis2-fish-tank.mp4" data-rate="1" poster="assets/media/trellis2-fish-tank.jpg" muted loop playsinline preload="none" aria-label="TRELLIS.2: transparency and inner surfaces"></video></div>
+      <p>The cutaway shows a transparent enclosure <b>and</b> what is inside it.</p>
+    </figure>
+    <figure class="vcard">
+      <figcaption class="who"><b>Thin + open structures</b></figcaption>
+      <div class="shot"><video data-src="assets/media/trellis2-ship.mp4" data-rate="1" poster="assets/media/trellis2-ship.jpg" muted loop playsinline preload="none" aria-label="TRELLIS.2: thin and open structures"></video></div>
+      <p>Ropes, railings and sails, with <b>no watertight surface</b> required.</p>
+    </figure>
+    <figure class="vcard">
+      <figcaption class="who"><b>Rich PBR materials</b></figcaption>
+      <div class="shot"><video data-src="assets/media/trellis2-potions.mp4" data-rate="1" poster="assets/media/trellis2-potions.jpg" muted loop playsinline preload="none" aria-label="TRELLIS.2: rich PBR materials"></video></div>
+      <p>Base colour, roughness, metallic and <b>opacity</b>, not a baked texture.</p>
+    </figure>
+  </div>
+  <div class="flow" style="left:96px;top:844px;width:1728px">
+    <span class="pill">TRELLIS.2 · image → 3D</span><i>→</i><span class="pill on"><b>Helix4D · video → 4D</b></span>
+    <p class="cap" style="flex:1;margin-left:18px">Keep the representation and the pretrained strengths. Add time, change as little as possible.</p>
+  </div>
+  <p class="src">Image-to-3D results from TRELLIS.2; static assets shown as turntables.</p>
+  <aside class="notes">[1:10 · 45 s]
+Our starting point is that in static 3D, exactly these problems are already much better solved. This is TRELLIS.2, image to 3D.
+Transparency and inner surfaces: the cutaway shows the glass and the fish inside it. Thin and open structures: the rigging of this ship, with no watertight assumption. And real PBR materials: base colour, roughness, metallic, opacity.
+So the idea of the paper is not to build a 4D generator from scratch. It is to inherit this representation and these pretrained weights, and teach them time while changing as little as possible.</aside>
+</section>
+
+<!-- 4 ─────────────────────────────────────────────── four challenges -->
+<section class="slide" id="challenges" data-title="Four challenges, four choices" data-steps="3">
+  <p class="kicker"><b>03</b> · Method · four challenges, four choices</p>
+  <h2 style="font-size:64px;max-width:1728px">Four problems sit between a 3D model and <em>4D</em>.</h2>
+  <div class="cards4" style="top:356px">
+    <article>
+      <span class="n">01</span>
+      <h3>Frames must talk to each other</h3>
+      <p class="ctx">Share information at sparse-token scale, without quadratic cost.</p>
+      <div class="viz"><img src="assets/diagrams/cross-frame-attention.svg" alt="Per-frame attention has only the diagonal blocks; cross-frame sliding-window attention adds nearby frames." width="620" height="128"></div>
+      <p class="sol">Sliding-window cross-frame attention</p>
+      <p class="det">local temporal context · linear in frames</p>
+    </article>
+    <article data-step="1">
+      <span class="n">02</span>
+      <h3>Rare geometry, little 4D data</h3>
+      <p class="ctx">Transparency and inner surfaces are scarce in 4D training data.</p>
+      <div class="viz"><img src="assets/diagrams/first-frame-conditioning.svg" alt="Sliding-window attention plus a clean first-frame anchor column that every frame can attend to." width="620" height="128"></div>
+      <p class="sol">Window + first-frame anchor</p>
+      <p class="det">a clean TRELLIS.2 reference · 3D strengths inherited</p>
+    </article>
+    <article data-step="2">
+      <span class="n">03</span>
+      <h3>Time, in a spatial-only encoding</h3>
+      <p class="ctx">Add a time axis without disturbing the pretrained Q/K phases.</p>
+      <div class="viz"><img src="assets/diagrams/rope-frequency-repurposing.svg" alt="The lowest-frequency spatial RoPE pairs are reassigned to time; the head dimension is unchanged." width="620" height="128"></div>
+      <p class="sol">Parameter-free 4D ReRoPE</p>
+      <p class="det">repurpose low-frequency bands · head width fixed</p>
+    </article>
+    <article data-step="3">
+      <span class="n">04</span>
+      <h3>Keep what the 3D model knows</h3>
+      <p class="ctx">Fine-tuning everything would wash out the geometry and material priors.</p>
+      <div class="viz"><img src="assets/diagrams/pretrained-weight-adaptation.svg" alt="Pretrained weights are reused; self-attention is updated and the other layers stay frozen." width="620" height="128"></div>
+      <p class="sol">Pretrained weights, minimal tuning</p>
+      <p class="det">reuse the initialization · train self-attention only</p>
+    </article>
+  </div>
+  <p class="cap abs" style="left:96px;top:872px;width:1728px">None of the four adds a module: the same blocks, the same head width, the same pretrained weights — only the attention pattern and the rotary bands change.</p>
+  <aside class="notes">[1:55 · 65 s]
+Four problems stand between a pretrained image-to-3D model and 4D, and the paper is really four answers to them.
+One: the frames have to exchange information, at the scale of sparse tokens, and full attention over all frames is too expensive. Our answer is a sliding window across frames.
+[CLICK] Two: 4D training data is small, and the rare things we care about — transparency, inner surfaces — barely appear in it. So every frame also attends to one clean first frame produced by TRELLIS.2 itself.
+[CLICK] Three: the backbone's rotary encoding is spatial only, and we want a time axis without disturbing the phases it was trained with. We repurpose the lowest-frequency spatial bands for time; no new parameters, same head width.
+[CLICK] Four: keep the priors. We initialize from the 3D weights and fine-tune only self-attention.</aside>
+</section>
+
+<!-- 5 ─────────────────────────────────────────────── pipeline -->
+<section class="slide" id="pipeline" data-title="Pipeline">
+  <p class="kicker"><b>04</b> · Method · the pipeline</p>
+  <h2>Three stages, every one <em>video-conditioned</em>.</h2>
+
+  <figure class="crop" style="position:absolute;margin:0;left:150px;top:310px;width:1560px;--iw:2442;--cx:0;--cy:0;--cw:1374;--ch:540">
+    <img src="assets/diagrams/helix4d-pipeline-figure2.png" alt="Noise to voxel to mesh to a textured 4D asset, through a sparse-structure, a structured-latent and a texture transformer, each conditioned on the video." width="2442" height="540">
+  </figure>
+
+  <p class="src">Figure 2 of the paper. Each stage generates all 16 frames jointly; the three stages are trained and run in sequence.</p>
+  <aside class="notes">[3:00 · 50 s]
+Here is the whole system. It is TRELLIS.2's three-stage pipeline: a sparse-structure transformer turns noise into a voxel layout, a structured-latent transformer turns that into geometry, and a texture transformer adds material. Every stage is conditioned on the input video, and every stage now generates all sixteen frames jointly rather than one object.
+[CLICK] And inside each transformer block there are exactly two changes: (a) the attention pattern — a sliding window plus a first-frame anchor — and (b) the rotary encoding, which now has spatial and temporal bands. No adapters, no extra branches. The next two slides are these two boxes.</aside>
+</section>
+
+<!-- 6 ─────────────────────────────────────────────── attention -->
+<section class="slide" id="attention" data-title="Window + anchor attention" data-steps="1">
+  <p class="kicker"><b>05</b> · Method (a) · cross-frame interaction</p>
+  <h2 data-step="0" data-until="0" class="swap abs" style="top:140px;left:96px">Neighbouring frames <em>share</em> what they know.</h2>
+  <h2 data-step="1" class="swap abs" style="top:140px;left:96px">Plus one clean frame that <em>everyone</em> can see.</h2>
+
+  <figure class="fig" style="left:210px;top:268px;width:1500px;height:375px">
+    <img src="assets/diagrams/helix4d-figure3.png" alt="Full, causal, sliding-window, spatial, and sliding-window plus first-frame anchor attention masks." width="1680" height="420">
+  </figure>
+  <div class="hl" data-step="1" style="left:1417px;top:335px;width:279px;height:266px"></div>
+  <p class="tag" style="left:210px;top:656px"><i class="sw" style="background:#f9b98b"></i>allowed &nbsp;·&nbsp; <i class="sw" style="background:#ebebeb"></i>masked &nbsp;·&nbsp; <i class="sw" style="background:#f2628c"></i>first-frame anchor</p>
+
+  <div class="three" style="left:96px;top:712px;width:1728px">
+    <article>
+      <h3>Sliding window</h3>
+      <p>Neighbouring frames exchange motion and geometry at a cost that is linear in the number of frames.</p>
+      <p class="small">window size 5 · up to 100K tokens per 4D sample</p>
+    </article>
+    <article data-step="1">
+      <h3>First-frame anchor</h3>
+      <p>Every frame also attends to the clean frame-0 tokens: one stable reference for shape and material.</p>
+    </article>
+    <article data-step="1">
+      <h3>How it is conditioned</h3>
+      <p><b>Train:</b> the ground-truth frame-0 latent at noise timestep zero; the loss is on later frames only.</p>
+      <p><b>Infer:</b> frozen TRELLIS.2 generates the anchor.</p>
+    </article>
+  </div>
+  <aside class="notes">[3:50 · 60 s]
+Attention first. The original 3D backbone attends within one object; for 4D the obvious choice is full attention across all frames, which is expensive, or causal attention, which throws away the future.
+We use a sliding window: each frame sees two neighbours on each side. Window size five, and remember a 4D sample here is up to a hundred thousand sparse tokens, so this matters.
+[CLICK] A window alone has one problem: information from a good frame decays as it travels, and nothing is globally stable. So we add one column that is always visible: the first frame.
+And that first frame is not just another noisy frame. At training time we feed the ground-truth frame-0 latent at noise timestep zero and take the loss only on the later frames. At inference, frozen TRELLIS.2 generates it. So what every frame looks at is a clean 3D asset with all the priors of the pretrained model intact.</aside>
+</section>
+
+<!-- 7 ─────────────────────────────────────────────── 4D rotary -->
+<section class="slide" id="rope" data-title="4D ReRoPE">
+  <p class="kicker"><b>06</b> · Method (b) · 4D rotary</p>
+  <h2 style="max-width:1728px">The low-frequency spatial bands are <em>nearly free</em>.</h2>
+  <p class="cap abs" style="left:96px;top:250px;width:1500px">Probe: frozen TRELLIS.2, 32 held-out objects. Keep a fraction <b>α</b> of the spatial frequency pairs and replace the remaining low-frequency rotations with identity.</p>
+
+  <figure class="fig" style="left:150px;top:322px;width:1620px;height:431px">
+    <img src="assets/diagrams/rope-ratio-figure4.png" alt="Low-frequency spatial RoPE rotations replaced by identity: geometry falls apart at α = 0.0 and 0.2, and is visually unchanged from α = 0.4 upwards. The middle matrix gives the freed slots to time." width="1944" height="517">
+  </figure>
+
+  <div class="bands" style="left:96px;top:792px;width:1180px;grid-template-columns:330px repeat(6,1fr)">
+    <div class="h l">Retained ratio α</div><div class="h">0.0</div><div class="h">0.2</div><div class="h">0.4</div><div class="h">0.6</div><div class="h">0.8</div><div class="h">1.0</div>
+    <div class="l">CD-3D vs full RoPE ↓</div><div>0.0181</div><div>0.0098</div><div class="plateau">0.0079</div><div class="plateau">0.0079</div><div class="plateau">0.0079</div><div class="ref">reference</div>
+  </div>
+  <div class="stat" style="left:1364px;top:782px;width:460px"><b class="accent">75 / 25</b>spatial / temporal pairs in Helix4D, at the same head width</div>
+  <p class="src">Figure 4 and the band probe. Chamfer distance is measured against the same model with full spatial RoPE, so 1.0 is the reference by construction.</p>
+  <aside class="notes">[4:50 · 60 s]
+Now the positional encoding. The backbone uses 3D rotary embeddings, and we need a time axis. Stacking a temporal RoPE on top changes the phases the model was trained with.
+So first a question: how much of the spatial encoding does the frozen model actually need? We keep a fraction alpha of the spatial frequency pairs and replace the rest — the lowest frequencies — with identity, and we measure the drift against the unmodified model on 32 held-out objects.
+Below 0.4 it collapses: at 0.0 the object is a cloud of fragments, at 0.2 the surface is still eaten away. From 0.4 upward the geometry is visually the same and the Chamfer drift sits on a plateau at 0.0079.
+So the lowest-frequency spatial bands are nearly free, and that is where we put time. In Helix4D we keep 75 percent of the pairs spatial and give 25 percent to time: no new parameters and the head width does not change.</aside>
+</section>
+
+<!-- 8 ─────────────────────────────────────────────── numbers -->
+<section class="slide" id="numbers" data-title="Numbers" data-steps="1">
+  <p class="kicker"><b>07</b> · Experiments · Helix4DBench</p>
+  <h2>Best reported semantic fidelity. <span data-step="1" class="swap">And people <em>prefer it</em>.</span></h2>
+  <div class="chart" id="chart"></div>
+  <div class="stat sm" style="left:96px;top:844px;width:520px"><b class="accent">+5.7%</b>ULIP-2 over Mesh4D</div>
+  <div class="stat sm" style="left:680px;top:844px;width:520px"><b class="accent">+7.8%</b>Uni3D over Motion 3-to-4</div>
+  <div class="stat sm" style="left:1264px;top:844px;width:560px"><b class="accent">−3.8%</b>ActionBench CD-3D over ActionMesh</div>
+  <p class="src">52-video Helix4DBench. The ULIP-2 axis starts at 0.410, marked by the break; every bar also carries our margin over that method. Win rate: the reported pairwise user study.</p>
+  <aside class="notes">[5:50 · 50 s]
+Numbers. Helix4DBench is 52 videos; ULIP-2 measures how well the generated 4D asset matches the semantics of the input, higher is better. Bars start at zero.
+We reach 0.4600. The strongest alternative is Mesh4D at 0.4353, so 5.7 percent better, and the same ordering holds for Uni3D, 7.8 percent over Motion 3-to-4, and for geometry on ActionBench, 3.8 percent lower Chamfer than ActionMesh.
+[CLICK] Automatic 4D metrics are noisy, so the paper also runs a pairwise user study: ours against each baseline. Everything is above the fifty-percent tie line — from 68 percent against ShapeGen4D, the most competitive one, up to 90 percent against ActionMesh.</aside>
+</section>
+
+<!-- 9 ─────────────────────────────────────────────── full table -->
+<section class="slide" id="table" data-title="Every reported metric">
+  <p class="kicker"><b>07</b> · Experiments · every reported metric</p>
+  <h2 style="font-size:60px">All baselines, all benchmarks, <em>one table</em>.</h2>
+  <table class="tbl" style="left:96px;top:296px;width:1728px;table-layout:fixed">
+    <colgroup><col style="width:230px"><col span="11" style="width:136px"></colgroup>
+    <thead>
+      <tr><th rowspan="2" scope="col" style="text-align:left">Method</th><th colspan="7" scope="colgroup">Helix4DBench</th><th colspan="2" scope="colgroup">ActionBench</th><th colspan="2" scope="colgroup">TexVerse</th></tr>
+      <tr><th scope="col">CLIP ↑</th><th scope="col">CLIP-N ↑</th><th scope="col">ULIP-2 ↑</th><th scope="col">Uni3D ↑</th><th scope="col">DreamSim ↓</th><th scope="col">FVD ↓</th><th scope="col">Ours wins ↑</th><th scope="col">CD-3D ↓</th><th scope="col">CD-4D ↓</th><th scope="col">CD-3D ↓</th><th scope="col">CD-4D ↓</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">SS4D</th><td>0.8468</td><td class="na">—</td><td>0.4191</td><td>0.3739</td><td>0.2745</td><td>1046</td><td>71.2%</td><td>0.105</td><td>0.120</td><td>0.052</td><td>0.103</td></tr>
+      <tr><th scope="row">ShapeGen4D</th><td class="na">—</td><td>0.6876</td><td>0.4169</td><td>0.3687</td><td class="na">—</td><td class="na">—</td><td>67.9%</td><td>0.056</td><td>0.170</td><td>0.075</td><td>0.129</td></tr>
+      <tr><th scope="row">Mesh4D</th><td>0.8533</td><td>0.7399</td><td>0.4353</td><td>0.3691</td><td>0.3025</td><td>979</td><td>79.8%</td><td>0.096</td><td>0.141</td><td>0.058</td><td>0.100</td></tr>
+      <tr><th scope="row">Motion 3-to-4</th><td>0.8674</td><td>0.7442</td><td>0.4331</td><td>0.3768</td><td>0.2697</td><td>955</td><td>80.7%</td><td>0.068</td><td>0.114</td><td>0.056</td><td>0.108</td></tr>
+      <tr><th scope="row">ActionMesh</th><td class="na">—</td><td>0.7156</td><td>0.4226</td><td>0.3761</td><td class="na">—</td><td class="na">—</td><td>89.8%</td><td>0.053</td><td class="best">0.081</td><td>0.056</td><td>0.111</td></tr>
+      <tr class="ours"><th scope="row">Helix4D</th><td class="best">0.8723</td><td class="best">0.7569</td><td class="best">0.4600</td><td class="best">0.4063</td><td class="best">0.2593</td><td class="best">950</td><td>ref.</td><td class="best">0.051</td><td>0.093</td><td class="best">0.045</td><td class="best">0.097</td></tr>
+    </tbody>
+  </table>
+  <p class="note" style="left:96px;top:790px;width:1360px"><b>ActionMesh keeps ActionBench CD-4D, 0.081 against our 0.093.</b> Helix4D leads every other reported metric, including both TexVerse columns, which no method trained on.</p>
+  <p class="src">Numbers as reported in the paper. “—” : not reported for that method. “Ours wins” is the user-study win rate of Helix4D against that row.</p>
+  <aside class="notes">[6:40 · 40 s]
+The full table, so nothing is hidden. Six methods, three benchmarks, eleven reported columns.
+Helix4D is best on CLIP, CLIP-N, ULIP-2, Uni3D, DreamSim and FVD on our benchmark, best on ActionBench Chamfer-3D, and best on both TexVerse columns, which is the held-out set none of this was tuned on.
+One column is not ours: ActionMesh has the better ActionBench CD-4D, 0.081 against our 0.093. That is a method specialised for exactly that kind of articulated motion.</aside>
+</section>
+
+<!-- 10 ────────────────────────────────────────────── ablations -->
+<section class="slide" id="ablation" data-title="Ablations">
+  <p class="kicker"><b>08</b> · Ablations · what each piece buys</p>
+  <h2>Each piece <em>earns its place</em>.</h2>
+
+  <figure class="fig" style="left:96px;top:296px;width:860px;height:278px">
+    <img src="assets/diagrams/rope-ablation-figure6.png" alt="With our 4D rotary the geometry is clean; with stacked temporal RoPE the back is rough and an extra arm appears." width="817" height="264">
+  </figure>
+  <p class="tag" style="left:96px;top:590px;width:860px">“w/o 4D rotary” is SS4D-style <b>stacked temporal RoPE</b> in the same backbone</p>
+
+  <table class="tbl sm" style="left:96px;top:660px;width:860px;table-layout:fixed">
+    <colgroup><col style="width:392px"><col span="3" style="width:156px"></colgroup>
+    <caption>Component ablation</caption>
+    <thead><tr><th scope="col" style="text-align:left">Variant</th><th scope="col">CD-3D ↓</th><th scope="col">ULIP-2 ↑</th><th scope="col">Uni3D ↑</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">w/o first-frame conditioning</th><td>0.0488</td><td>0.2809</td><td>0.2554</td></tr>
+      <tr><th scope="row">Stacked temporal RoPE</th><td>0.0478</td><td>0.2819</td><td>0.2584</td></tr>
+      <tr><th scope="row">Full self-attention</th><td>0.0467</td><td>0.2819</td><td>0.2530</td></tr>
+      <tr class="ours"><th scope="row">Full Helix4D</th><td class="best">0.0464</td><td class="best">0.2881</td><td class="best">0.2589</td></tr>
+    </tbody>
+  </table>
+
+  <table class="tbl sm" style="left:1016px;top:296px;width:808px;table-layout:fixed">
+    <colgroup><col style="width:228px"><col span="5" style="width:116px"></colgroup>
+    <caption>Attention pattern</caption>
+    <thead><tr><th scope="col" style="text-align:left">Pattern</th><th scope="col">CD-3D ↓</th><th scope="col">CD-4D ↓</th><th scope="col">ULIP-2 ↑</th><th scope="col">Uni3D ↑</th><th scope="col">Time ↓</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Full</th><td>0.0470</td><td>0.1009</td><td>0.2835</td><td>0.2447</td><td>2.3×</td></tr>
+      <tr><th scope="row">Causal</th><td>0.0491</td><td>0.1038</td><td>0.2838</td><td>0.2564</td><td>1.5×</td></tr>
+      <tr><th scope="row">Window</th><td>0.0468</td><td>0.1085</td><td>0.2870</td><td>0.2538</td><td>0.9×</td></tr>
+      <tr><th scope="row">Spatial</th><td>0.0471</td><td>0.1011</td><td>0.2791</td><td>0.2548</td><td>0.4×</td></tr>
+      <tr class="ours"><th scope="row">Window + anchor</th><td class="best">0.0454</td><td class="best">0.0970</td><td class="best">0.2879</td><td class="best">0.2576</td><td>1.0×</td></tr>
+    </tbody>
+  </table>
+  <div class="stat" style="left:1016px;top:700px;width:808px"><b class="accent">2.3×</b>faster than full attention across the frames, and better on every reported column</div>
+  <p class="src">Tables 3 and 4. Time is relative to our window + anchor pattern, measured on the same hardware.</p>
+  <aside class="notes">[7:20 · 55 s]
+Does each piece matter? Two ablations.
+On the left, the 4D rotary. “Without” means the SS4D-style stacked temporal RoPE in exactly our backbone: the back of the bottle goes rough and the person grows a third arm. In the table, taking away first-frame conditioning costs the most, 0.0488 against 0.0464 Chamfer, and it also costs the most in ULIP-2 and Uni3D — that is the clean reference doing its work.
+On the right, the attention pattern. Full attention over all frames is not better than ours; causal is clearly worse; a window alone is close on CD-3D but loses on CD-4D, the temporal consistency. Window plus anchor wins every reported column, and it is 2.3 times faster than full attention.</aside>
+</section>
+
+<!-- 11 ────────────────────────────────────────────── conclusion -->
+<section class="slide" id="conclusion" data-title="Conclusion">
+  <p class="kicker"><b>09</b> · Conclusion</p>
+  <h2 style="font-size:64px;max-width:1728px">Pretrained 3D, lifted to 4D by <em>three ingredients</em>.</h2>
+  <div class="three" style="left:96px;top:300px;width:1728px">
+    <article>
+      <div class="viz"><div class="crop" style="--iw:1944;--cx:0;--cy:0;--cw:790;--ch:517"><img src="assets/diagrams/rope-ratio-figure4.png" alt="Spatial bands repurposed as temporal rotary bands." width="1944" height="517"></div></div>
+      <h3>4D ReRoPE</h3>
+      <p><b>Encode time without adding parameters.</b> Repurpose the low-frequency spatial RoPE slots; 75 / 25, same head width.</p>
+    </article>
+    <article>
+      <div class="viz"><div class="crop" style="--iw:1680;--cx:1298;--cy:0;--cw:382;--ch:420"><img src="assets/diagrams/helix4d-figure3.png" alt="Our sliding-window attention plus a first-frame anchor." width="1680" height="420"></div></div>
+      <h3>Window + anchor</h3>
+      <p><b>Share information cheaply.</b> Local motion context from the window, a global reference from the anchor; 2.3× faster than full attention.</p>
+    </article>
+    <article>
+      <div class="viz"><img src="assets/diagrams/conclusion-first-frame.svg" alt="A clean first frame from frozen TRELLIS.2 conditions the noisy later frames." width="428" height="220"></div>
+      <h3>First-frame conditioning</h3>
+      <p><b>Carry the 3D priors into 4D.</b> A clean frozen-TRELLIS.2 frame 0 keeps transparency, inner surfaces and materials alive over time.</p>
+    </article>
+  </div>
+  <p class="abs" style="left:96px;top:820px;font:500 26px/1.6 var(--mono);color:var(--dim)">
+    <a href="https://arxiv.org/abs/2605.26109">arXiv:2605.26109</a> &nbsp;·&nbsp;
+    <a href="https://snap-research.github.io/helix4d/">snap-research.github.io/helix4d</a>
+  </p>
+  <aside class="notes">[8:15 · 45 s]
+To sum up Helix4D. We take a pretrained image-to-3D generator and convert it into a video-to-4D mesh generator with three ingredients, none of which adds a new module.
+4D ReRoPE encodes time in frequency bands the frozen model barely uses: no new parameters, same head width.
+Sliding-window attention with a first-frame anchor gives local motion context plus one global reference, and it is cheaper than full attention.
+And first-frame conditioning on a clean frozen TRELLIS.2 frame is what carries transparency, inner surfaces and real materials from 3D into 4D.
+Paper and project page are on screen; I will show the links again at the end.</aside>
+</section>
+
+<!-- 12 ────────────────────────────────────────────── Code Video Model demo -->
+<section class="slide s-demo" id="codevideo" data-title="Code Video Model demo" data-chrome="off">
+  <div class="frame">
+    <video id="demo" data-src="assets/media/code-video-model-demo.mp4" data-rate="1" data-duration="137.97"
+           poster="assets/media/code-video-model-demo.jpg" muted loop playsinline preload="metadata"
+           aria-label="Code Video Model demo video"></video>
+  </div>
+  <p class="label">Code Video Model · what if a video started as code?</p>
+  <div class="timebar" role="group" aria-label="Demo video controls">
+    <button type="button" data-play>Pause</button>
+    <output class="cur" aria-label="Current time">0:00</output>
+    <input id="demo-seek" type="range" min="0" max="137.97" step="0.1" value="0" aria-label="Seek the demo video">
+    <output class="dur" aria-label="Duration">2:18</output>
+    <button type="button" data-sound aria-pressed="false">Sound off</button>
+    <button type="button" data-full>Fullscreen</button>
+  </div>
+  <aside class="notes">[9:00 · 2:20]
+Second half of the title: Code Video Model. This is the official demo, two minutes twenty.
+Press M for sound, the bar at the bottom appears on mouse-over for seeking, and F or the Fullscreen button if the room wants it bigger.
+Right arrow at any time jumps to the closing slide.</aside>
+</section>
+
+<!-- 13 ────────────────────────────────────────────── thanks -->
+<section class="slide s-close" id="thanks" data-title="Thank you" data-chrome="off">
+  <a class="np-mark" href="https://neurips.cc/Conferences/2026" target="_blank" rel="noopener noreferrer" aria-label="NeurIPS 2026">
+    <img src="assets/neurips-logo.svg" alt="" width="190" height="85"><span>2026</span>
+  </a>
+  <p class="kicker">Helix4D · NeurIPS 2026 Oral</p>
+  <h2>Pretrained 3D priors, <em>lifted to 4D</em>.</h2>
+  <ul class="list take">
+    <li><b>4D ReRoPE</b>: time for free, in bands the frozen model barely uses</li>
+    <li><b>Window + anchor</b>: 2.3× faster than full attention, and better</li>
+    <li><b>First-frame conditioning</b>: transparency, inner surfaces and materials survive into 4D</li>
+  </ul>
+  <p class="thanks">Thank you.<br>Questions?</p>
+  <img class="close-art" src="assets/diagrams/helix4d-figure1.png" alt="Helix4D results: a ship, a helmet and a fish in a glass bottle, each generated as an animated 4D mesh.">
+  <p class="site">Gordon Qian (钱国成)<br>guochengqian.github.io<br>arXiv:2605.26109</p>
+  <div class="links">
+    <figure class="qrc">
+      <a href="https://snap-research.github.io/helix4d/" target="_blank" rel="noopener noreferrer"><img src="assets/qr-helix4d.svg" alt="QR code: the Helix4D project page" width="176" height="176"></a>
+      <b>Helix4D</b><span>snap-research.github.io/<br>helix4d</span>
+    </figure>
+    <figure class="qrc">
+      <a href="https://code-video-model.github.io/" target="_blank" rel="noopener noreferrer"><img src="assets/qr-code-video-model.svg" alt="QR code: the Code Video Model project page" width="176" height="176"></a>
+      <b>Code Video Model</b><span>code-video-model.github.io</span>
+    </figure>
+    <figure class="qrc">
+      <a href="https://guochengqian.github.io/" target="_blank" rel="noopener noreferrer"><img src="assets/qr-homepage.svg" alt="QR code: guochengqian.github.io" width="176" height="176"></a>
+      <b>My homepage</b><span>guochengqian.github.io</span>
+    </figure>
+    <figure class="qrc">
+      <a href="http://xhslink.com/m/6NMajASblz5" target="_blank" rel="noopener noreferrer"><img src="assets/qr-xiaohongshu-guochengqian.jpg" alt="QR code: 小红书, ID guochengqian" width="176" height="176"></a>
+      <b class="cjk">小红书</b><span>小红书ID: guochengqian</span>
+    </figure>
+  </div>
+  <aside class="notes">[11:20 · 25 s]
+That is the talk. Helix4D turns a pretrained image-to-3D model into a video-to-4D mesh generator with three small changes: time in repurposed rotary bands, window-plus-anchor attention, and conditioning on a clean first frame.
+First QR code is the Helix4D project page with all the results, second is Code Video Model, third is my 小红书. Thank you — happy to take questions.</aside>
+</section>
+
+<div id="chrome"><span>HELIX4D · NEURIPS 2026 ORAL</span><span class="sp"></span><span>GORDON QIAN · BYTEDANCE</span><span id="pg"></span></div>
+<div id="bar"></div>
+</div>
+<div id="ui"></div>
+
+<script src="deck.js"></script>
+</body>
+</html>
