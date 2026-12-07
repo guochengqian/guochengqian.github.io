@@ -9,12 +9,12 @@
     interior fish. Its tokens condition noisy later-frame latents. This is an
     explanatory diagram, not generated model output.
   </desc>
-  <g font-family="Arial, sans-serif">
+  <g font-family="system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
     <text
       x="80"
       y="29"
       font-size="16"
-      fill="#172b49"
+      fill="#14161c"
       text-anchor="middle"
       font-weight="700"
     >
@@ -24,7 +24,7 @@
       x="306"
       y="29"
       font-size="16"
-      fill="#172b49"
+      fill="#14161c"
       text-anchor="middle"
       font-weight="700"
     >
@@ -36,7 +36,7 @@
       width="106"
       height="120"
       rx="9"
-      fill="#10243d"
+      fill="#1b1430"
       stroke="none"
     />
     <rect
@@ -77,12 +77,12 @@
       cx="67"
       cy="118"
       r="2"
-      fill="#10243d"
+      fill="#1b1430"
     />
     <path
       d="M145 103H190m-7 -5 7 5-7 5"
       fill="none"
-      stroke="#315fa6"
+      stroke="#5e35b1"
       stroke-width="2.5"
       stroke-linecap="round"
       stroke-linejoin="round"
@@ -93,8 +93,8 @@
       width="58"
       height="77"
       rx="6"
-      fill="#eef4fc"
-      stroke="#c9d8ed"
+      fill="#f4f2fa"
+      stroke="#ded9ee"
     />
     <rect
       x="213"
@@ -102,7 +102,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -111,7 +111,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -129,7 +129,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -138,7 +138,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -147,7 +147,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -165,7 +165,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -174,7 +174,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -183,7 +183,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -201,14 +201,14 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <text
       x="233"
       y="161"
       font-size="14"
-      fill="#526d93"
+      fill="#5b6270"
       text-anchor="middle"
       font-weight="400"
     >
@@ -220,8 +220,8 @@
       width="58"
       height="77"
       rx="6"
-      fill="#eef4fc"
-      stroke="#c9d8ed"
+      fill="#f4f2fa"
+      stroke="#ded9ee"
     />
     <rect
       x="283"
@@ -229,7 +229,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -247,7 +247,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -256,7 +256,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -265,7 +265,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -283,7 +283,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -292,7 +292,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -301,7 +301,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -319,7 +319,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -328,14 +328,14 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <text
       x="303"
       y="161"
       font-size="14"
-      fill="#526d93"
+      fill="#5b6270"
       text-anchor="middle"
       font-weight="400"
     >
@@ -347,8 +347,8 @@
       width="58"
       height="77"
       rx="6"
-      fill="#eef4fc"
-      stroke="#c9d8ed"
+      fill="#f4f2fa"
+      stroke="#ded9ee"
     />
     <rect
       x="353"
@@ -365,7 +365,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -374,7 +374,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -383,7 +383,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -401,7 +401,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -410,7 +410,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -419,7 +419,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <rect
@@ -437,7 +437,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#c9d8ed"
+      fill="#ded9ee"
       stroke="none"
     />
     <rect
@@ -446,7 +446,7 @@
       width="11"
       height="11"
       rx="2"
-      fill="#7899c7"
+      fill="#8a6cc4"
       stroke="none"
     />
     <rect
@@ -455,14 +455,14 @@
       width="11"
       height="11"
       rx="2"
-      fill="#a8bddb"
+      fill="#b9a4e0"
       stroke="none"
     />
     <text
       x="373"
       y="161"
       font-size="14"
-      fill="#526d93"
+      fill="#5b6270"
       text-anchor="middle"
       font-weight="400"
     >
@@ -472,7 +472,7 @@
       x="80"
       y="188"
       font-size="14"
-      fill="#315fa6"
+      fill="#5e35b1"
       text-anchor="middle"
       font-weight="700"
     >
@@ -482,7 +482,7 @@
       x="80"
       y="208"
       font-size="14"
-      fill="#526d93"
+      fill="#5b6270"
       text-anchor="middle"
       font-weight="400"
     >
@@ -492,7 +492,7 @@
       x="306"
       y="188"
       font-size="14"
-      fill="#315fa6"
+      fill="#5e35b1"
       text-anchor="middle"
       font-weight="700"
     >
@@ -502,7 +502,7 @@
       x="306"
       y="208"
       font-size="14"
-      fill="#526d93"
+      fill="#5b6270"
       text-anchor="middle"
       font-weight="400"
     >

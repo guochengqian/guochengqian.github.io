@@ -14,11 +14,11 @@
       font:
         15px Arial,
         sans-serif;
-      fill: #526d93;
+      fill: #5b6270;
     }
     .heading {
       font-weight: 700;
-      fill: #244d82;
+      fill: #14161c;
     }
     .small {
       font-size: 13px;
@@ -60,7 +60,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="353"
@@ -68,7 +68,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="108"
@@ -76,7 +76,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="370"
@@ -84,7 +84,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="125"
@@ -92,7 +92,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="387"
@@ -100,7 +100,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="142"
@@ -108,7 +108,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="404"
@@ -116,7 +116,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="159"
@@ -124,7 +124,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="421"
@@ -132,7 +132,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="176"
@@ -140,7 +140,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="438"
@@ -148,7 +148,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="193"
@@ -156,7 +156,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="455"
@@ -164,7 +164,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#d99a3e"
+    fill="#c98a00"
   />
   <rect
     x="210"
@@ -172,7 +172,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <rect
     x="472"
@@ -180,7 +180,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#d99a3e"
+    fill="#c98a00"
   />
   <text
     class="heading"
@@ -306,7 +306,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#d99a3e"
+    fill="#c98a00"
   />
   <rect
     x="210"
@@ -322,7 +322,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#d99a3e"
+    fill="#c98a00"
   />
   <text
     class="heading"
@@ -448,7 +448,7 @@
     width="14"
     height="18"
     rx="3"
-    fill="#d99a3e"
+    fill="#c98a00"
   />
   <rect
     x="210"
@@ -464,12 +464,12 @@
     width="14"
     height="18"
     rx="3"
-    fill="#d99a3e"
+    fill="#c98a00"
   />
   <path
     d="M253 63H303M295 57L303 63L295 69"
     fill="none"
-    stroke="#315fa6"
+    stroke="#5e35b1"
     stroke-width="2.5"
     stroke-linecap="round"
     stroke-linejoin="round"
@@ -495,7 +495,7 @@
     width="10"
     height="10"
     rx="2"
-    fill="#315fa6"
+    fill="#5e35b1"
   />
   <text
     class="small"
@@ -510,7 +510,7 @@
     width="10"
     height="10"
     rx="2"
-    fill="#d99a3e"
+    fill="#c98a00"
   />
   <text
     class="small"
