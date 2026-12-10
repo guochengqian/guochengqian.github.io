@@ -1,556 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Projects | Gordon Qian</title><link>https://guochengqian.github.io/project/</link><atom:link href="https://guochengqian.github.io/project/index.xml" rel="self" type="application/rss+xml"/><description>Projects</description><generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-us</language><copyright>© 2026 Gordon Guocheng Qian</copyright><image><url>https://guochengqian.github.io/img/avatar.jpg</url><title>Projects</title><link>https://guochengqian.github.io/project/</link></image><item><title/><link>https://guochengqian.github.io/project/magic123/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://guochengqian.github.io/project/magic123/</guid><description>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-&lt;script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"&gt;&lt;/script&gt;
-&lt;!-- Google tag (gtag.js) --&gt;
-&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-XB3PR2Y1TQ"&gt;&lt;/script&gt;
-&lt;script&gt;
-window.dataLayer = window.dataLayer || [];
-function gtag() {
-dataLayer.push(arguments);
-}
-gtag('js', new Date());
-gtag('config', 'G-XB3PR2Y1TQ');
-&lt;/script&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no"&gt;
-&lt;title&gt;Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors&lt;/title&gt;
-&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css"&gt;
-&lt;link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,500,600' rel='stylesheet'
-type='text/css'&gt;
-&lt;link rel="stylesheet" href="assets/css/Highlight-Clean.css"&gt;
-&lt;link rel="stylesheet" href="assets/css/styles.css"&gt;
-&lt;link rel="apple-touch-icon" sizes="180x180" href="https://guochengqian.github.io/dragon.png"&gt;
-&lt;link rel="icon" type="image/png" sizes="32x32" href="https://guochengqian.github.io/dragon-32x32.png"&gt;
-&lt;link rel="icon" type="image/png" sizes="16x16" href="https://guochengqian.github.io/dragon-16x16.png"&gt;
-&lt;link rel="manifest" href="https://guochengqian.github.io/site.webmanifest"&gt;
-&lt;meta property="og:site_name"
-content="Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors" /&gt;
-&lt;meta property="og:type" content="video.other" /&gt;
-&lt;meta property="og:title"
-content="Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors" /&gt;
-&lt;meta property="og:description"
-content="Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors, 2023." /&gt;
-&lt;meta property="og:url" content="https://guochengqian.github.io/project/magic123/" /&gt;
-&lt;meta property="og:image" content="https://guochengqian.github.io/project/magic123/assets/images/pull.jpg" /&gt;
-&lt;!-- todo change the sample image here --&gt;
-&lt;meta property="article:publisher" content="https://guochengqian.github.io/project/magic123/" /&gt;
-&lt;meta name="twitter:card" content="summary_large_image" /&gt;
-&lt;meta name="twitter:title"
-content="Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors" /&gt;
-&lt;meta name="twitter:description"
-content="We combine 2D and 3D priors to generate photo-realistic 3D objects from a single image." /&gt;
-&lt;meta name="twitter:url" content="https://guochengqian.github.io/project/magic123/" /&gt;
-&lt;meta name="twitter:image" content="https://guochengqian.github.io/project/magic123/assets/images/pull.jpg" /&gt;
-&lt;!-- &lt;meta name="twitter:site" content="" /&gt; --&gt;
-&lt;script src="assets/js/video_comparison.js"&gt;&lt;/script&gt;
-&lt;script type="module" src="https://unpkg.com/@google/model-viewer@2.0.1/dist/model-viewer.min.js"&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;style&gt;
-.project-links {
-margin-top: 0.25rem;
-margin-bottom: 2rem;
-}
-.project-link-item {
-margin-bottom: 0.25rem;
-}
-.project-link-icon {
-height: 64px;
-width: auto;
-display: inline-block;
-}
-.hero-gif {
-width: 100%;
-height: auto;
-display: block;
-margin: 14px auto 0;
-}
-.example-generated-objects,
-.example-generated-objects h2,
-.example-generated-objects p {
-text-align: center;
-}
-.example-generated-objects .examples-grid .row {
-justify-content: center;
-}
-.example-generated-objects .examples-grid .col-sm-1 {
-justify-content: center !important;
-text-align: center;
-}
-.example-generated-objects .examples-grid img,
-.example-generated-objects .examples-grid video,
-.tradeoff-media img,
-.tradeoff-media video,
-.quantitative-results-media img {
-width: 100%;
-max-width: 100%;
-height: auto;
-display: block;
-margin-left: auto;
-margin-right: auto;
-}
-.tradeoff-media {
-width: 100%;
-}
-.tradeoff-media img,
-.tradeoff-media video {
-margin-bottom: 16px;
-}
-.tradeoff-media &gt; img,
-.tradeoff-media &gt; video {
-width: 100% !important;
-max-width: none !important;
-min-width: 100%;
-height: auto !important;
-max-height: none !important;
-display: block;
-box-sizing: border-box;
-object-fit: contain;
-}
-.footer .footer-icons {
-display: flex;
-justify-content: center;
-align-items: center;
-gap: 16px;
-text-align: center;
-margin-bottom: 10px;
-}
-.footer .icon-link {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-min-width: 36px;
-min-height: 36px;
-font-size: 18px;
-text-decoration: none;
-}
-.footer .content {
-text-align: center;
-}
-@media (max-width: 575px) {
-.project-link-icon {
-height: 52px;
-}
-.project-links {
-margin-bottom: 1.5rem;
-}
-}
-&lt;/style&gt;
-&lt;div class="highlight-clean" style="padding-bottom: 10px;"&gt;
-&lt;div class="container" style="max-width: 100%;"&gt;
-&lt;br&gt;
-&lt;h1 class="text-center"&gt;&lt;b&gt;Magic123&lt;/b&gt;: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors&lt;/h1&gt;
-&lt;br&gt;
-&lt;h2 class="text-center"&gt;&lt;b&gt;ICLR 2024&lt;/b&gt;&lt;/h2&gt;
-&lt;br&gt;
-&lt;/div&gt;
-&lt;div class="container author-container"&gt;
-&lt;div class="row authors"&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="https://guochengqian.github.io/"&gt;Guocheng
-Qian&lt;sup&gt;1,2&lt;/sup&gt; &lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="https://cemse.kaust.edu.sa/people/person/jinjie-mai"&gt;Jinjie
-Mai&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="https://abdullahamdi.com/"&gt;Abdullah
-Hamdi&lt;sup&gt;3&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="https://alanspike.github.io/"&gt;Jian
-Ren&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row authors"&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a class="text-center"
-href="https://aliaksandrsiarohin.github.io/aliaksandr-siarohin-website/"&gt;Aliaksandr
-Siarohin&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a class="text-center" href="https://cemse.kaust.edu.sa/people/person/bing-li"&gt;Bing
-Li&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="http://hsinyinglee.com/"&gt;Hsin-Ying
-Lee&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="https://universome.github.io/"&gt;Ivan
-Skorokhodov&lt;sup&gt;1,2&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row authors"&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="https://peterwonka.net/"&gt;Peter
-Wonka&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="http://www.stulyakov.com/"&gt;Sergey
-Tulyakov&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h5&gt;&lt;a href="https://www.bernardghanem.com/"&gt;Bernard
-Ghanem&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;&lt;/h5&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row affiliations"&gt;
-&lt;div class="col"&gt;
-&lt;h6 class="text-center"&gt;&lt;a class="text-center"&gt;&lt;sup&gt;1&lt;/sup&gt;King Abdullah University of Science and
-Technology (KAUST)&lt;/a&gt;&lt;/h6&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h6 class="text-center"&gt;&lt;a class="text-center"&gt;&lt;sup&gt;2&lt;/sup&gt;Snap Inc.&lt;/a&gt;&lt;/h6&gt;
-&lt;/div&gt;
-&lt;div class="col"&gt;
-&lt;h6 class="text-center"&gt;&lt;a class="text-center"&gt;&lt;sup&gt;3&lt;/sup&gt;Visual Geometry Group, University of
-Oxford&lt;/a&gt;&lt;/h6&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="container align-items-center project-links"&gt;
-&lt;div class="row text-center mx-auto justify-content-center"&gt;
-&lt;div class="col-sm-4 col-md-3 project-link-item"&gt;
-&lt;a href="https://arxiv.org/abs/2306.17843" target="_blank" class="link-block w-inline-block"&gt;
-&lt;img src="assets/images/arxiv_paper.png" alt="paper" class="img-fluid project-link-icon" /&gt;&lt;/a&gt;
-&lt;br&gt;
-&lt;div class="text-block-2"&gt;&lt;strong class="bold-text-nerf_v2"&gt;Arxiv&lt;/strong&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-4 col-md-3 project-link-item"&gt;
-&lt;a href="https://github.com/guochengqian/Magic123" target="_blank" class="link-block w-inline-block"&gt;
-&lt;img src="assets/images/github.png" alt="github" class="img-fluid project-link-icon" /&gt;&lt;/a&gt;
-&lt;br&gt;
-&lt;div class="text-block-2"&gt;&lt;strong class="bold-text-nerf_v2"&gt;Code&lt;/strong&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;!-- &lt;div class="banner"&gt;
-&lt;video class="video lazy"
-poster="https://dreamfusion-cdn.ajayj.com/sept28/banner_1x6_customhue_A.jpg"
-autoplay loop playsinline muted&gt;
-&lt;source data-src="https://dreamfusion-cdn.ajayj.com/sept28/banner_1x6_customhue_A.mp4" type="video/mp4" style="width: 100%; height: auto;"&gt;&lt;/source&gt;
-&lt;/video&gt;
-&lt;/div&gt; --&gt;
-&lt;video src="assets/videos/pull.mp4" autoplay loop playsinline muted class="hero-gif" type="video/mp4"&gt;&lt;/video&gt;
-&lt;hr class="divider" /&gt;
-&lt;div class="container" style="max-width: col-md-8;"&gt;
-&lt;div class="row"&gt;
-&lt;div class="col-sm-12"&gt;
-&lt;h2&gt;Abstract&lt;/h2&gt;
-&lt;p&gt;
-&lt;!-- &lt;strong&gt; --&gt;
-We present "Magic123", a two-stage coarse-to-fine solution for high-quality, textured 3D meshes
-generation from a single unposed image in the wild using both 2D and 3D priors. In the first stage,
-we optimize a neural radiance field to produce a coarse geometry. In the second stage, we adopt a
-memory-efficient differentiable mesh representation to yield a high-resolution mesh with a visually
-appealing texture. In both stages, the 3D content is learned through reference view supervision and
-novel views guided by both 2D and 3D diffusion priors. We introduce a single tradeoff parameter
-between the 2D and 3D priors to control exploration (more imaginative) and exploitation (more
-precise) of the generated geometry. Additionally, We employ textual inversion and monocular depth
-regularization to encourage consistent appearances across views and to prevent degenerate solutions,
-respectively.
-Magic123 demonstrates a significant improvement over previous image-to-3D techniques, as validated
-through extensive experiments on synthetic benchmarks and diverse real-world images.
-&lt;!-- &lt;/strong&gt; --&gt;
-&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="container" style="max-width: col-md-8;"&gt;
-&lt;div class="row captioned_videos"&gt;
-&lt;div class="col-sm-12"&gt;
-&lt;!-- Image --&gt;
-&lt;img src="assets/images/magic123_pipeline.png" alt="Image description" class="img-fluid"&gt;
-&lt;h6 class="caption" style="text-align: left;"&gt;&lt;b&gt;Magic123 pipeline.&lt;/b&gt; Magic123 is a two-stage
-coarse-to-fine framework for high-quality
-3D generation from a reference image. Magic123 is guided by the reference image, constrained by the
-monocular depth estimation from the image, and driven by a joint 2D and 3D diffusion prior to dream
-up novel views. At the coarse stage, we optimize an Instant-NGP neural radiance field (NeRF) to
-reconstruct a coarse geometry. At the fine stage, we initialize a DMTet mesh from the NeRF output
-and optimize a high-resolution mesh and texture directly. Textural inversion is used in both stages
-to generate object-preserving geometry and view-consistent textures.&lt;/h6&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;hr class="divider" /&gt;
-&lt;div class="container example-generated-objects" style="max-width: col-md-8;"&gt;
-&lt;div class="row text-center"&gt;
-&lt;div class="col-sm-12"&gt;
-&lt;h2&gt;Example generated objects&lt;/h2&gt;
-&lt;p&gt;Magic123 generates photo-realistic 3D objects from a single unposed image. &lt;/p&gt;
-&lt;/div&gt;
-&lt;!-- &lt;div class="col-sm-3 my-auto"&gt;
-&lt;a href="https://guochengqian.github.io/gallery.html" class="btn btn-primary btn-lg btn-search"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewbox="0 0 600 550"&gt;
-&lt;path fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" d="m280,278a153,153 0 1,0-2,2l170,170m-91-117 110,110-26,26-110-110"/&gt;
-&lt;/svg&gt;Search assets
-&lt;/a&gt;
-&lt;/div&gt; --&gt;
-&lt;/div&gt;
-&lt;div class="container align-items-center examples-grid"&gt;
-&lt;div class="row"&gt;
-&lt;!-- Row 0 --&gt;
-&lt;div class="col-sm-1 d-flex align-items-center justify-content-start p-0"&gt;
-&lt;div class="method-title"&gt;
-Input
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;img src="assets/videos/reference/bear.png" alt="Bear Image" class="img-fluid "&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;img src="assets/videos/reference/dragon.png" alt="Dragon Image" class="img-fluid "&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;img src="assets/videos/reference/horse.png" alt="Horse Image" class="img-fluid "&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;img src="assets/videos/reference/teapot.png" alt="Sparrow Image" class="img-fluid "&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;!-- Row 1 --&gt;
-&lt;div class="row"&gt;
-&lt;div class="col-sm-1 d-flex align-items-center justify-content-start p-0"&gt;
-&lt;div class="method-title"&gt;
-&lt;a href="https://github.com/openai/shap-e"&gt;Shap-E&lt;/a&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/shape_e/bear.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/shape_e/dragon.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/shape_e/horse.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/shape_e/teapot.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row"&gt;
-&lt;!-- Row 2 --&gt;
-&lt;div class="col-sm-1 d-flex align-items-center justify-content-start p-0"&gt;
-&lt;div class="method-title"&gt;
-&lt;a href="https://ku-cvlab.github.io/3DFuse/"&gt;3D Fuse&lt;/a&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/3d_fuse/bear.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/3d_fuse/dragon.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/3d_fuse/horse.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/3d_fuse/teapot.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row"&gt;
-&lt;!-- Row 3 --&gt;
-&lt;div class="col-sm-1 d-flex align-items-center justify-content-start p-0"&gt;
-&lt;div class="method-title"&gt;
-&lt;a href="https://vita-group.github.io/NeuralLift-360/"&gt;Neural Lift&lt;/a&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/neural_lift/bear.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/neural_lift/dragon.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/neural_lift/horse.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/neural_lift/teapot.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row"&gt;
-&lt;!-- Row 3 --&gt;
-&lt;div class="col-sm-1 d-flex align-items-center justify-content-start p-0"&gt;
-&lt;div class="method-title"&gt;
-&lt;a href="https://lukemelas.github.io/realfusion/"&gt;Real Fusion&lt;/a&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/realfusion/bear.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/realfusion/dragon.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/realfusion/horse.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/realfusion/teapot.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row"&gt;
-&lt;!-- Row 4 --&gt;
-&lt;div class="col-sm-1 d-flex align-items-center justify-content-start p-0"&gt;
-&lt;div class="method-title"&gt;
-&lt;b&gt;Magic123&lt;/b&gt;&lt;br&gt;
-&lt;b&gt;(Ours)&lt;/b&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/magic123/bear.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/magic123/dragon.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/magic123/horse.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;div class="col-sm-2"&gt;
-&lt;video src="assets/videos/magic123/teapot.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;hr class="divider" /&gt;
-&lt;div class="container" style="max-width: col-md-8;"&gt;
-&lt;div class="row"&gt;
-&lt;div class="col-sm-12"&gt;
-&lt;h2&gt;Tradeoff between 2D and 3D priors in Magic123&lt;/h2&gt;
-&lt;p&gt; We compare single image reconstructions for three cases: a cactus (common object), two stacked
-donuts (less common object), and a dragon statue (uncommon object).
-Magic123 with only 2D prior (on the right) favors geometry exploration, generating 3D content
-with
-more imagination but potentially lacking 3D consistency. Magic123 with only 3D prior prioritizes
-geometry exploitation, resulting in precise yet potentially simplified geometry with reduced
-details. Magic123 thus proposes to use both 2D and 3D prior and introduces a tradeoff parameter
-\( \lambda_{2D/3D} \) to control the geometry exploration and exploitation. We provide a
-balanced point
-\( \lambda_{2D/3D}=1 \) , with which Magic123 consistently offers
-identity-preserving 3D content with fine-grained geometry and visually appealing texture. &lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row justify-content-center" style="padding: 0; margin: 0;"&gt;
-&lt;div class="col-sm-8 text-center tradeoff-media"&gt;
-&lt;img src="assets/images/priors.jpeg" alt="Image description" class="img-fluid"&gt;
-&lt;div style="height: 30px;"&gt;&lt;/div&gt;
-&lt;img src="assets/images/2d_3d.png" alt="Image description" class="img-fluid"&gt;
-&lt;video src="assets/videos/human_examples.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;video src="assets/videos/lambda_2d.mp4" autoplay loop playsinline muted type="video/mp4"
-style="width: 100%; height: auto;"&gt;&lt;/video&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;hr class="divider" /&gt;
-&lt;div class="container" style="max-width: col-md-8;"&gt;
-&lt;div class="row"&gt;
-&lt;div class="col-sm-12"&gt;
-&lt;h2&gt;Effects of the coarse-to-fine pipeline&lt;/h2&gt;
-&lt;p&gt; Qualitative comparisons of the coarse and fine stages between Magic123 with only 2D prior \(
-\lambda_{2D}=1,\lambda_{3D}=0 \),
-Magic123 with only 3D prior \( \lambda_{2D}=0,\lambda_{3D}=40 \), and Magic123 \(
-\lambda_{2D}=1,\lambda_{3D}=40 \). &lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row justify-content-center" style="padding: 0; margin: 0;"&gt;
-&lt;div class="col-sm-12 text-center"&gt;
-&lt;img src="assets/images/coarse_2_fine.png" alt="Image description" class="img-fluid"&gt;
-&lt;div style="height: 10px;"&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;hr class="divider" /&gt;
-&lt;div class="container" style="max-width: col-md-8;"&gt;
-&lt;div class="row"&gt;
-&lt;div class="col-sm-12"&gt;
-&lt;h2&gt;Quantitative Results&lt;/h2&gt;
-&lt;p&gt; To demonstrate the effectiveness of the proposed Magic123, we evaluate its performance on the
-NeRF4 and RealFusion15 datasets. We conduct a comprehensive and quantitative comparison with
-multiple baselines for both datasets, as shown in Table I. Notably, our method achieves Top-1
-performance across all the metrics when compared to previous SOTA approaches. This remarkable
-performance demonstrates the superiority of Magic123 and its ability to generate high-quality 3D
-representations. &lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;!-- &lt;div class="col-sm-12"&gt;
-&lt;img src="assets/images/results.png" alt="Image description" class="img-fluid"&gt;
-&lt;/div&gt; --&gt;
-&lt;div class="row justify-content-center" style="padding: 0; margin: 0;"&gt;
-&lt;div class="col-sm-12 text-center quantitative-results-media"&gt;
-&lt;img src="assets/images/results.jpeg" alt="Image description" class="img-fluid"&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;hr class="divider" /&gt;
-&lt;footer class="footer"&gt;
-&lt;div class="container"&gt;
-&lt;div class="content has-text-centered footer-icons"&gt;
-&lt;a class="icon-link" href="https://arxiv.org/abs/2306.17843" aria-label="Magic123 paper"&gt;
-&lt;i class="fa-solid fa-file-pdf" aria-hidden="true"&gt;&lt;/i&gt;
-&lt;/a&gt;
-&lt;a class="icon-link" href="https://github.com/guochengqian/Magic123" aria-label="Magic123 GitHub"&gt;
-&lt;i class="fab fa-github" aria-hidden="true"&gt;&lt;/i&gt;
-&lt;/a&gt;
-&lt;/div&gt;
-&lt;div class="columns is-centered"&gt;
-&lt;div class="column is-8"&gt;
-&lt;div class="content"&gt;
-&lt;p&gt;
-This website is licensed under a &lt;a rel="license"
-href="http://creativecommons.org/licenses/by-sa/4.0/"&gt;Creative
-Commons Attribution-ShareAlike 4.0 International License&lt;/a&gt;.
-&lt;/p&gt;
-&lt;p&gt;
-We borrow the &lt;a href="https://dreamfusion3d.github.io/"&gt;source code&lt;/a&gt; for our
-website.
-We sincerely appreciate DreamFusion authors for their awesome templates.
-&lt;!-- we just ask that you link back to this page in the footer.
-Please remember to remove the analytics code included in the header of the website which
-you do not want on your website. --&gt;
-&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;/footer&gt;
-&lt;script src="assets/js/yall.js"&gt;&lt;/script&gt;
-&lt;script&gt;
-yall({
-observeChanges: true
-});
-&lt;/script&gt;
-&lt;script src="assets/js/scripts.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/js/bootstrap.bundle.min.js"&gt;
-&lt;/script&gt;
-&lt;!-- Import the component --&gt;
-&lt;/body&gt;
-&lt;/html&gt;</description></item><item><title/><link>https://guochengqian.github.io/project/pixelshift200/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://guochengqian.github.io/project/pixelshift200/</guid><description>&lt;!DOCTYPE html&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Projects | Gordon Qian</title><link>https://guochengqian.github.io/project/</link><atom:link href="https://guochengqian.github.io/project/index.xml" rel="self" type="application/rss+xml"/><description>Projects</description><generator>Source Themes Academic (https://sourcethemes.com/academic/)</generator><language>en-us</language><copyright>© 2026 Gordon Guocheng Qian</copyright><image><url>https://guochengqian.github.io/img/avatar.jpg</url><title>Projects</title><link>https://guochengqian.github.io/project/</link></image><item><title/><link>https://guochengqian.github.io/project/pixelshift200/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://guochengqian.github.io/project/pixelshift200/</guid><description>&lt;!DOCTYPE html&gt;
 &lt;html lang="en-US"&gt;
 &lt;head&gt;
 &lt;meta charset="UTF-8"&gt;
@@ -804,4 +252,431 @@ posY += 0.05
 &lt;!--}, 50)--&gt;
 &lt;!--&lt;/script&gt;--&gt;
 &lt;/body&gt;
-&lt;/html&gt;</description></item></channel></rss>
+&lt;/html&gt;</description></item><item><title>Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors</title><link>https://guochengqian.github.io/project/magic123/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://guochengqian.github.io/project/magic123/</guid><description>
+&lt;style&gt;
+/* ── Magic123 project page ─────────────────────────────────────────────
+Sits inside the site shell, so every colour comes from the site's
+--claude-* tokens and follows the dark-mode toggle. Figures and videos
+were rendered on white: in light mode they multiply into the page
+background; in dark mode they sit on a warm paper plate. */
+.m123 {
+--ink: var(--claude-ink, #2c2118);
+--muted: var(--claude-muted, rgba(44, 33, 24, .68));
+--accent: var(--claude-accent, #b76531);
+--tint: var(--claude-accent-soft, rgba(183, 101, 49, .12));
+--hair: var(--claude-border-strong, rgba(95, 69, 39, .2));
+--plate: transparent;
+--serif: "Newsreader", Georgia, serif;
+--sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+max-width: 1120px;
+margin: 0 auto;
+padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 48px) 40px;
+font-family: var(--sans);
+color: var(--muted);
+font-size: 17px;
+line-height: 1.65;
+}
+body.dark .m123 { --plate: #fbf7f1; }
+body .m123 a { color: var(--ink); text-decoration: none; transition: color .15s; }
+body .m123 a:hover { color: var(--accent); }
+.m123 p { color: var(--muted); margin: 0; }
+.m123 h1, .m123 h2, .m123 h3 {
+font-family: var(--serif);
+color: var(--ink);
+font-weight: 500;
+margin: 0;
+}
+/* media that was rendered on white */
+.m123 .ink-media {
+display: block;
+width: 100%;
+height: auto;
+mix-blend-mode: multiply;
+filter: brightness(1.03) contrast(1.03);
+}
+body.dark .m123 .ink-media { mix-blend-mode: normal; filter: none; }
+body.dark .m123 .plate { background: var(--plate); border-radius: 18px; padding: 14px; }
+/* ── hero ── */
+.m-hero { text-align: center; max-width: 900px; margin: 0 auto; }
+.m-venue {
+display: inline-block;
+font-size: 14px;
+font-weight: 600;
+color: var(--accent) !important;
+background: var(--tint);
+padding: 4px 14px;
+border-radius: 999px;
+margin-bottom: 22px !important;
+}
+.m-hero h1 {
+font-size: clamp(56px, 9vw, 104px);
+line-height: .95;
+letter-spacing: -.03em;
+}
+.m-sub {
+font-family: var(--serif);
+font-size: clamp(21px, 2.4vw, 28px);
+line-height: 1.3;
+color: var(--muted);
+margin: 16px auto 0 !important;
+max-width: 30em;
+}
+.m-authors {
+margin: 34px auto 0 !important;
+font-size: 16px;
+line-height: 1.9;
+max-width: 760px;
+}
+.m-authors a { white-space: nowrap; }
+.m-authors a:not(:last-child)::after { content: ","; color: var(--muted); }
+.m-authors sup, .m-affil sup { font-size: .68em; color: var(--muted); margin-left: 1px; }
+.m-affil { font-size: 14px; margin-top: 8px !important; }
+.m-affil span + span::before { content: "\00a0\00b7\00a0 "; }
+.m-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+.m123 .pill {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+height: 44px;
+padding: 0 20px;
+border-radius: 999px;
+font-size: 15px;
+font-weight: 600;
+border: 1px solid var(--hair);
+color: var(--ink);
+background: transparent;
+cursor: pointer;
+transition: background .15s, color .15s, border-color .15s;
+}
+.m123 .pill:hover { border-color: var(--accent); color: var(--accent); }
+.m123 .pill.primary { background: var(--ink); border-color: var(--ink); color: var(--claude-bg, #f6efe4); }
+.m123 .pill.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.m123 .pill svg { width: 17px; height: 17px; flex: none; }
+.m-teaser { margin: clamp(48px, 7vw, 80px) 0 0; }
+.m-teaser video { aspect-ratio: 3 / 1; }
+/* ── sections ── */
+.m-section { padding-top: clamp(88px, 11vw, 150px); }
+.m-head { margin-bottom: 34px; }
+.m-head h2 {
+font-size: clamp(32px, 3.6vw, 44px);
+line-height: 1.12;
+letter-spacing: -.02em;
+}
+.m-head h2 span { display: block; color: var(--muted); font-weight: 400; }
+.m-head p { max-width: 68ch; margin-top: 18px !important; }
+.m-lede {
+font-family: var(--serif);
+font-size: clamp(26px, 3.2vw, 40px);
+line-height: 1.28;
+letter-spacing: -.015em;
+color: var(--ink) !important;
+max-width: 24em;
+margin: 0 auto !important;
+text-align: center;
+}
+.m-lede em { font-style: normal; color: var(--accent); }
+.m-points {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: clamp(24px, 4vw, 56px);
+margin-top: clamp(56px, 7vw, 88px);
+border-top: 1px solid var(--hair);
+padding-top: 28px;
+}
+.m-points h3 { font-size: 22px; line-height: 1.25; margin-bottom: 8px; }
+.m-points p { font-size: 15.5px; line-height: 1.6; }
+.m-split {
+display: grid;
+grid-template-columns: minmax(150px, .32fr) 1fr;
+gap: 0 clamp(24px, 4vw, 56px);
+}
+.m-split &gt; :first-child { font-family: var(--serif); font-size: 24px; color: var(--ink); line-height: 1.3; }
+.m-split &gt; :last-child { border-left: 1px solid var(--hair); padding-left: clamp(24px, 4vw, 56px); }
+.m-split p + p { margin-top: 14px !important; }
+.m123 figure { margin: 0; }
+.m123 figcaption { font-size: 14px; line-height: 1.55; margin-top: 14px; max-width: 80ch; color: var(--muted); }
+.m123 figcaption b { color: var(--ink); font-weight: 600; }
+.m-fig + .m-fig { margin-top: 56px; }
+/* comparison grid */
+.m-grid-wrap { overflow-x: auto; max-width: 860px; margin: 0 auto; }
+.m-grid { display: grid; grid-template-columns: 124px repeat(4, minmax(110px, 1fr)); min-width: 600px; }
+.m-grid &gt; div { padding: 6px; display: flex; align-items: center; }
+.m-grid .lbl { font-size: 14.5px; font-weight: 500; color: var(--muted); padding-left: 0; }
+body .m123 .m-grid .lbl a { color: var(--muted); }
+body .m123 .m-grid .lbl a:hover { color: var(--accent); }
+.m-grid .ours { background: var(--tint); }
+.m-grid .lbl.ours { color: var(--accent); font-weight: 700; padding-left: 16px; border-radius: 16px 0 0 16px; }
+.m-grid .ours.last { border-radius: 0 16px 16px 0; }
+.m-grid .rule { grid-column: 1 / -1; height: 1px; background: var(--hair); padding: 0; margin: 8px 0; }
+.m-grid video, .m-grid img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+body.dark .m123 .m-grid video, body.dark .m123 .m-grid img { background: var(--plate); border-radius: 10px; }
+.m-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: 56px; }
+/* results table */
+.m-table-wrap { overflow-x: auto; }
+.m-table { width: 100%; border-collapse: collapse; min-width: 640px; font-variant-numeric: tabular-nums; font-size: 15.5px; }
+.m-table th, .m-table td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--hair); color: var(--muted); }
+.m-table th { font-weight: 500; font-size: 14px; }
+.m-table thead tr:first-child th { color: var(--ink); font-weight: 600; font-size: 14.5px; border-bottom: 0; padding-bottom: 0; text-align: center; }
+.m-table th:first-child, .m-table td:first-child { text-align: left; padding-left: 0; }
+.m-table .grp { border-left: 1px solid var(--hair); }
+.m-table tr.ours td { background: var(--tint); color: var(--ink); font-weight: 700; }
+.m-table tr.ours td:first-child { color: var(--accent); padding-left: 14px; border-radius: 12px 0 0 12px; }
+.m-table tr.ours td:last-child { border-radius: 0 12px 12px 0; }
+.m-table tr.ours td { border-bottom-color: transparent; }
+body .m123 table.m-table { display: table; width: 100%; background: transparent; margin: 0; }
+body .m123 .m-table tr, body .m123 .m-table td, body .m123 .m-table th { background: transparent !important; }
+body .m123 .m-table tr.ours td { background: var(--tint) !important; }
+body .m123 figcaption { text-align: left; }
+/* bibtex */
+.m-bib { position: relative; }
+.m-bib pre {
+margin: 0;
+background: var(--tint);
+color: var(--ink);
+border: 0;
+border-radius: 18px;
+padding: 24px 26px;
+font-size: 13.5px;
+line-height: 1.6;
+white-space: pre-wrap;
+word-break: break-word;
+}
+.m-bib .pill { position: absolute; top: 14px; right: 14px; height: 34px; padding: 0 14px; font-size: 13px; background: var(--claude-bg, #f6efe4); }
+.m-foot { margin-top: 96px; padding-top: 22px; border-top: 1px solid var(--hair); font-size: 13.5px; text-align: center; }
+@media (max-width: 760px) {
+.m-points { grid-template-columns: 1fr; }
+.m-split { grid-template-columns: 1fr; }
+.m-split &gt; :first-child { margin-bottom: 12px; }
+.m-split &gt; :last-child { border-left: 0; padding-left: 0; }
+.m-pair { grid-template-columns: 1fr; }
+.m-grid { grid-template-columns: 92px repeat(4, 112px); min-width: 0; }
+.m-grid .lbl { font-size: 13px; }
+}
+&lt;/style&gt;
+&lt;div class="m123"&gt;
+&lt;header class="m-hero"&gt;
+&lt;p class="m-venue"&gt;ICLR 2024&lt;/p&gt;
+&lt;h1&gt;Magic123&lt;/h1&gt;
+&lt;p class="m-sub"&gt;One image to high-quality 3D object generation using both 2D and 3D diffusion priors&lt;/p&gt;
+&lt;p class="m-authors"&gt;
+&lt;a href="https://guochengqian.github.io/"&gt;Guocheng Qian&lt;sup&gt;1,2&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://cemse.kaust.edu.sa/people/person/jinjie-mai"&gt;Jinjie Mai&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://abdullahamdi.com/"&gt;Abdullah Hamdi&lt;sup&gt;3&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://alanspike.github.io/"&gt;Jian Ren&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://aliaksandrsiarohin.github.io/aliaksandr-siarohin-website/"&gt;Aliaksandr Siarohin&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://cemse.kaust.edu.sa/people/person/bing-li"&gt;Bing Li&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="http://hsinyinglee.com/"&gt;Hsin-Ying Lee&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://universome.github.io/"&gt;Ivan Skorokhodov&lt;sup&gt;1,2&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://peterwonka.net/"&gt;Peter Wonka&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="http://www.stulyakov.com/"&gt;Sergey Tulyakov&lt;sup&gt;2&lt;/sup&gt;&lt;/a&gt;
+&lt;a href="https://www.bernardghanem.com/"&gt;Bernard Ghanem&lt;sup&gt;1&lt;/sup&gt;&lt;/a&gt;
+&lt;/p&gt;
+&lt;p class="m-affil"&gt;
+&lt;span&gt;&lt;sup&gt;1&lt;/sup&gt;KAUST&lt;/span&gt;&lt;span&gt;&lt;sup&gt;2&lt;/sup&gt;Snap Inc.&lt;/span&gt;&lt;span&gt;&lt;sup&gt;3&lt;/sup&gt;Visual Geometry Group, University of Oxford&lt;/span&gt;
+&lt;/p&gt;
+&lt;div class="m-actions"&gt;
+&lt;a class="pill primary" href="https://arxiv.org/abs/2306.17843" target="_blank" rel="noopener"&gt;
+&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/&gt;&lt;path d="M14 3v5h5M9 13h6M9 17h6"/&gt;&lt;/svg&gt;
+Paper
+&lt;/a&gt;
+&lt;a class="pill" href="https://github.com/guochengqian/Magic123" target="_blank" rel="noopener"&gt;
+&lt;svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/&gt;&lt;/svg&gt;
+Code
+&lt;/a&gt;
+&lt;a class="pill" href="#bibtex"&gt;
+&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M7 8 3 12l4 4M17 8l4 4-4 4M14 4l-4 16"/&gt;&lt;/svg&gt;
+BibTeX
+&lt;/a&gt;
+&lt;/div&gt;
+&lt;/header&gt;
+&lt;figure class="m-teaser plate"&gt;
+&lt;video class="ink-media lazy-video" muted loop playsinline preload="none"
+poster="assets/posters/pull.jpg" data-src="assets/videos/pull.mp4"
+aria-label="Magic123 results on sixteen objects"&gt;&lt;/video&gt;
+&lt;/figure&gt;
+&lt;p style="font-size:14px;text-align:center;margin-top:14px"&gt;Each triplet: the input image, a novel view rendered by Magic123, and the surface normals.&lt;/p&gt;
+&lt;!-- statement + three points --&gt;
+&lt;section class="m-section"&gt;
+&lt;p class="m-lede"&gt;Magic123 turns one unposed photo into a textured 3D mesh, balancing a 2D prior that &lt;em&gt;imagines&lt;/em&gt; detail against a 3D prior that &lt;em&gt;keeps&lt;/em&gt; the geometry consistent.&lt;/p&gt;
+&lt;div class="m-points"&gt;
+&lt;div&gt;
+&lt;h3&gt;Coarse, then fine&lt;/h3&gt;
+&lt;p&gt;A neural radiance field finds the shape first; a DMTet mesh then sharpens geometry and texture at high resolution.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h3&gt;Two priors, one knob&lt;/h3&gt;
+&lt;p&gt;Stable Diffusion brings imagination, Zero-1-to-3 brings 3D consistency, and a single weight &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt; trades one for the other.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h3&gt;Best on both benchmarks&lt;/h3&gt;
+&lt;p&gt;Top-1 on every metric on NeRF4 and RealFusion15, against six image-to-3D baselines.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;!-- abstract --&gt;
+&lt;section class="m-section"&gt;
+&lt;div class="m-split"&gt;
+&lt;h2 style="font-size:24px;line-height:1.3;letter-spacing:0"&gt;Abstract&lt;/h2&gt;
+&lt;div&gt;
+&lt;p&gt;We present Magic123, a two-stage coarse-to-fine approach for high-quality, textured 3D mesh generation from a single unposed image in the wild, using both 2D and 3D priors. In the first stage, we optimize a neural radiance field to produce a coarse geometry. In the second stage, we adopt a memory-efficient differentiable mesh representation to yield a high-resolution mesh with a visually appealing texture.&lt;/p&gt;
+&lt;p&gt;In both stages, the 3D content is learned through reference-view supervision and novel views guided by both 2D and 3D diffusion priors. We introduce a single trade-off parameter between the 2D and 3D priors to control exploration (more imaginative) and exploitation (more precise) of the generated geometry. We also employ textual inversion and monocular depth regularization to encourage consistent appearance across views and to prevent degenerate solutions. Magic123 is a significant improvement over previous image-to-3D techniques, as validated by extensive experiments on synthetic benchmarks and diverse real-world images.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;!-- method --&gt;
+&lt;section class="m-section"&gt;
+&lt;div class="m-head"&gt;
+&lt;h2&gt;How it works&lt;span&gt;Two stages, guided by a joint 2D and 3D prior.&lt;/span&gt;&lt;/h2&gt;
+&lt;/div&gt;
+&lt;figure class="plate"&gt;
+&lt;img class="ink-media" src="assets/images/magic123_pipeline.png" alt="Magic123 pipeline: a coarse NeRF stage followed by a fine DMTet mesh stage, both guided by 2D and 3D diffusion priors" loading="lazy"&gt;
+&lt;/figure&gt;
+&lt;figcaption&gt;&lt;b&gt;Pipeline.&lt;/b&gt; Magic123 is guided by the reference image, constrained by monocular depth estimated from it, and driven by a joint 2D and 3D diffusion prior to dream up novel views. The coarse stage optimizes an Instant-NGP NeRF; the fine stage initializes a DMTet mesh from the NeRF and optimizes a high-resolution mesh and texture directly. Textual inversion is used in both stages for object-preserving geometry and view-consistent texture.&lt;/figcaption&gt;
+&lt;/section&gt;
+&lt;!-- comparisons --&gt;
+&lt;section class="m-section"&gt;
+&lt;div class="m-head"&gt;
+&lt;h2&gt;Compared with prior work&lt;span&gt;Same input image, five methods.&lt;/span&gt;&lt;/h2&gt;
+&lt;/div&gt;
+&lt;div class="m-grid-wrap"&gt;
+&lt;div class="m-grid"&gt;
+&lt;div class="lbl"&gt;Input&lt;/div&gt;
+&lt;div&gt;&lt;img class="ink-media" src="assets/videos/reference/bear.png" alt="Input: teddy bear" loading="lazy"&gt;&lt;/div&gt;
+&lt;div&gt;&lt;img class="ink-media" src="assets/videos/reference/dragon.png" alt="Input: dragon statue" loading="lazy"&gt;&lt;/div&gt;
+&lt;div&gt;&lt;img class="ink-media" src="assets/videos/reference/horse.png" alt="Input: horse" loading="lazy"&gt;&lt;/div&gt;
+&lt;div&gt;&lt;img class="ink-media" src="assets/videos/reference/teapot.png" alt="Input: teapot" loading="lazy"&gt;&lt;/div&gt;
+&lt;div class="rule"&gt;&lt;/div&gt;
+&lt;!-- rows are filled in by the script below --&gt;
+&lt;div class="lbl"&gt;&lt;a href="https://github.com/openai/shap-e" target="_blank" rel="noopener"&gt;Shap-E&lt;/a&gt;&lt;/div&gt;
+&lt;div data-m="shape_e" data-o="bear"&gt;&lt;/div&gt;&lt;div data-m="shape_e" data-o="dragon"&gt;&lt;/div&gt;&lt;div data-m="shape_e" data-o="horse"&gt;&lt;/div&gt;&lt;div data-m="shape_e" data-o="teapot"&gt;&lt;/div&gt;
+&lt;div class="lbl"&gt;&lt;a href="https://ku-cvlab.github.io/3DFuse/" target="_blank" rel="noopener"&gt;3DFuse&lt;/a&gt;&lt;/div&gt;
+&lt;div data-m="3d_fuse" data-o="bear"&gt;&lt;/div&gt;&lt;div data-m="3d_fuse" data-o="dragon"&gt;&lt;/div&gt;&lt;div data-m="3d_fuse" data-o="horse"&gt;&lt;/div&gt;&lt;div data-m="3d_fuse" data-o="teapot"&gt;&lt;/div&gt;
+&lt;div class="lbl"&gt;&lt;a href="https://vita-group.github.io/NeuralLift-360/" target="_blank" rel="noopener"&gt;NeuralLift-360&lt;/a&gt;&lt;/div&gt;
+&lt;div data-m="neural_lift" data-o="bear"&gt;&lt;/div&gt;&lt;div data-m="neural_lift" data-o="dragon"&gt;&lt;/div&gt;&lt;div data-m="neural_lift" data-o="horse"&gt;&lt;/div&gt;&lt;div data-m="neural_lift" data-o="teapot"&gt;&lt;/div&gt;
+&lt;div class="lbl"&gt;&lt;a href="https://lukemelas.github.io/realfusion/" target="_blank" rel="noopener"&gt;RealFusion&lt;/a&gt;&lt;/div&gt;
+&lt;div data-m="realfusion" data-o="bear"&gt;&lt;/div&gt;&lt;div data-m="realfusion" data-o="dragon"&gt;&lt;/div&gt;&lt;div data-m="realfusion" data-o="horse"&gt;&lt;/div&gt;&lt;div data-m="realfusion" data-o="teapot"&gt;&lt;/div&gt;
+&lt;div class="lbl ours"&gt;Magic123&lt;/div&gt;
+&lt;div class="ours" data-m="magic123" data-o="bear"&gt;&lt;/div&gt;&lt;div class="ours" data-m="magic123" data-o="dragon"&gt;&lt;/div&gt;&lt;div class="ours" data-m="magic123" data-o="horse"&gt;&lt;/div&gt;&lt;div class="ours last" data-m="magic123" data-o="teapot"&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;!-- trade-off --&gt;
+&lt;section class="m-section"&gt;
+&lt;div class="m-head"&gt;
+&lt;h2&gt;The 2D&amp;ndash;3D trade-off&lt;span&gt;Imagination versus precision, set by one weight.&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;A 2D prior alone favors exploration: it imagines rich detail but can break 3D consistency. A 3D prior alone favors exploitation: precise but simplified geometry. Magic123 uses both and exposes the balance as &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;. At the default &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;1 it gives identity-preserving 3D with fine geometry and convincing texture, from common objects (a teddy bear) to uncommon ones (a dragon statue).&lt;/p&gt;
+&lt;/div&gt;
+&lt;figure class="m-fig plate"&gt;
+&lt;img class="ink-media" src="assets/images/priors_fig.jpg" alt="3D prior only, joint 2D and 3D prior, and 2D prior only, on a teddy bear, stacked donuts and a dragon statue" loading="lazy"&gt;
+&lt;figcaption style="padding:0 4px"&gt;&lt;b&gt;One prior or both.&lt;/b&gt; 3D prior only (left) is consistent but oversimplified; 2D prior only (right) is detailed but inconsistent; the joint prior (middle) keeps both.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure class="m-fig plate"&gt;
+&lt;img class="ink-media" src="assets/images/lambda_fig.jpg" alt="Results for lambda 2D/3D from 0 to infinity on a dragon, a clownfish and a teddy bear" loading="lazy"&gt;
+&lt;figcaption style="padding:0 4px"&gt;&lt;b&gt;Sweeping &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;.&lt;/b&gt; Larger values give more imaginative, less precise geometry, and vice versa; &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;1 is the default.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;div class="m-pair"&gt;
+&lt;figure class="plate"&gt;
+&lt;video class="ink-media lazy-video" muted loop playsinline preload="none" poster="assets/posters/human_examples.jpg" data-src="assets/videos/human_examples.mp4" aria-label="2D prior, 3D prior and Magic123 on human inputs"&gt;&lt;/video&gt;
+&lt;figcaption&gt;&lt;b&gt;People.&lt;/b&gt; 2D prior only, 3D prior only, Magic123, and its normals.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure class="plate"&gt;
+&lt;video class="ink-media lazy-video" muted loop playsinline preload="none" poster="assets/posters/lambda_2d.jpg" data-src="assets/videos/lambda_2d.mp4" aria-label="Adding more 2D prior from left to right"&gt;&lt;/video&gt;
+&lt;figcaption&gt;&lt;b&gt;Adding 2D prior.&lt;/b&gt; From 3D prior only (left) to 2D prior only (right).&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;!-- coarse to fine --&gt;
+&lt;section class="m-section"&gt;
+&lt;div class="m-head"&gt;
+&lt;h2&gt;Coarse to fine&lt;span&gt;What the mesh stage adds.&lt;/span&gt;&lt;/h2&gt;
+&lt;/div&gt;
+&lt;figure class="plate"&gt;
+&lt;img class="ink-media" src="assets/images/coarse_2_fine.png" alt="Coarse and fine stage results for 2D only, 3D only and Magic123 on drums, a dragon and donuts" loading="lazy"&gt;
+&lt;/figure&gt;
+&lt;figcaption&gt;Coarse and fine stages for Magic123 with only a 2D prior (&amp;lambda;&lt;sub&gt;2D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;1, &amp;lambda;&lt;sub&gt;3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;0), only a 3D prior (&amp;lambda;&lt;sub&gt;2D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;0, &amp;lambda;&lt;sub&gt;3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;40), and the full model (&amp;lambda;&lt;sub&gt;2D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;1, &amp;lambda;&lt;sub&gt;3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;40).&lt;/figcaption&gt;
+&lt;/section&gt;
+&lt;!-- results --&gt;
+&lt;section class="m-section"&gt;
+&lt;div class="m-head"&gt;
+&lt;h2&gt;Quantitative results&lt;span&gt;Best on every metric, on both datasets.&lt;/span&gt;&lt;/h2&gt;
+&lt;/div&gt;
+&lt;div class="m-table-wrap"&gt;
+&lt;table class="m-table"&gt;
+&lt;thead&gt;
+&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th colspan="3" class="grp" style="text-align:center"&gt;NeRF4&lt;/th&gt;&lt;th colspan="3" class="grp" style="text-align:center"&gt;RealFusion15&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;Method&lt;/th&gt;&lt;th class="grp"&gt;CLIP-sim &amp;uarr;&lt;/th&gt;&lt;th&gt;PSNR &amp;uarr;&lt;/th&gt;&lt;th&gt;LPIPS &amp;darr;&lt;/th&gt;&lt;th class="grp"&gt;CLIP-sim &amp;uarr;&lt;/th&gt;&lt;th&gt;PSNR &amp;uarr;&lt;/th&gt;&lt;th&gt;LPIPS &amp;darr;&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Point-E&lt;/td&gt;&lt;td class="grp"&gt;0.48&lt;/td&gt;&lt;td&gt;0.70&lt;/td&gt;&lt;td&gt;0.80&lt;/td&gt;&lt;td class="grp"&gt;0.53&lt;/td&gt;&lt;td&gt;0.98&lt;/td&gt;&lt;td&gt;0.78&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Shap-E&lt;/td&gt;&lt;td class="grp"&gt;0.60&lt;/td&gt;&lt;td&gt;0.99&lt;/td&gt;&lt;td&gt;0.76&lt;/td&gt;&lt;td class="grp"&gt;0.59&lt;/td&gt;&lt;td&gt;1.23&lt;/td&gt;&lt;td&gt;0.74&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3DFuse&lt;/td&gt;&lt;td class="grp"&gt;0.60&lt;/td&gt;&lt;td&gt;11.64&lt;/td&gt;&lt;td&gt;0.29&lt;/td&gt;&lt;td class="grp"&gt;0.67&lt;/td&gt;&lt;td&gt;10.32&lt;/td&gt;&lt;td&gt;0.38&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;NeuralLift-360&lt;/td&gt;&lt;td class="grp"&gt;0.52&lt;/td&gt;&lt;td&gt;12.55&lt;/td&gt;&lt;td&gt;0.40&lt;/td&gt;&lt;td class="grp"&gt;0.65&lt;/td&gt;&lt;td&gt;11.08&lt;/td&gt;&lt;td&gt;0.39&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RealFusion&lt;/td&gt;&lt;td class="grp"&gt;0.38&lt;/td&gt;&lt;td&gt;15.37&lt;/td&gt;&lt;td&gt;0.20&lt;/td&gt;&lt;td class="grp"&gt;0.67&lt;/td&gt;&lt;td&gt;18.87&lt;/td&gt;&lt;td&gt;0.14&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Zero-1-to-3&lt;/td&gt;&lt;td class="grp"&gt;0.62&lt;/td&gt;&lt;td&gt;23.96&lt;/td&gt;&lt;td&gt;0.05&lt;/td&gt;&lt;td class="grp"&gt;0.75&lt;/td&gt;&lt;td&gt;19.49&lt;/td&gt;&lt;td&gt;0.11&lt;/td&gt;&lt;/tr&gt;
+&lt;tr class="ours"&gt;&lt;td&gt;Magic123&lt;/td&gt;&lt;td class="grp"&gt;0.80&lt;/td&gt;&lt;td&gt;24.62&lt;/td&gt;&lt;td&gt;0.03&lt;/td&gt;&lt;td class="grp"&gt;0.82&lt;/td&gt;&lt;td&gt;19.50&lt;/td&gt;&lt;td&gt;0.10&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;CLIP similarity, PSNR and LPIPS on the NeRF4 and RealFusion15 benchmarks (Table 1 of the paper).&lt;/figcaption&gt;
+&lt;/section&gt;
+&lt;!-- bibtex --&gt;
+&lt;section class="m-section" id="bibtex"&gt;
+&lt;div class="m-head"&gt;
+&lt;h2&gt;Citation&lt;/h2&gt;
+&lt;/div&gt;
+&lt;div class="m-bib"&gt;
+&lt;button class="pill" type="button" id="m-copy"&gt;Copy&lt;/button&gt;
+&lt;pre id="m-bibtext"&gt;@inproceedings{qian2024magic123,
+title = {Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors},
+author = {Qian, Guocheng and Mai, Jinjie and Hamdi, Abdullah and Ren, Jian and Siarohin, Aliaksandr and Li, Bing and Lee, Hsin-Ying and Skorokhodov, Ivan and Wonka, Peter and Tulyakov, Sergey and Ghanem, Bernard},
+booktitle = {International Conference on Learning Representations (ICLR)},
+year = {2024}
+}&lt;/pre&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;p class="m-foot"&gt;Page layout originally adapted from &lt;a href="https://dreamfusion3d.github.io/" target="_blank" rel="noopener"&gt;DreamFusion&lt;/a&gt;. Content licensed under &lt;a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"&gt;CC BY-SA 4.0&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;
+(function () {
+// Build the comparison videos from the data-m / data-o cells.
+document.querySelectorAll('.m-grid [data-m]').forEach(function (cell) {
+var m = cell.dataset.m, o = cell.dataset.o;
+var v = document.createElement('video');
+v.className = 'ink-media lazy-video';
+v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+v.poster = 'assets/posters/' + m + '_' + o + '.jpg';
+v.dataset.src = 'assets/videos/' + m + '/' + o + '.mp4';
+v.setAttribute('aria-label', m.replace('_', ' ') + ', ' + o);
+cell.appendChild(v);
+});
+// Load and play videos only while they are on screen.
+var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var vids = document.querySelectorAll('.m123 .lazy-video');
+if (!('IntersectionObserver' in window)) {
+vids.forEach(function (v) { v.src = v.dataset.src; if (!still) v.play().catch(function () {}); });
+} else {
+var io = new IntersectionObserver(function (entries) {
+entries.forEach(function (e) {
+var v = e.target;
+if (e.isIntersecting) {
+if (!v.src) v.src = v.dataset.src;
+if (!still) v.play().catch(function () {});
+} else if (!v.paused) {
+v.pause();
+}
+});
+}, { rootMargin: '200px 0px' });
+vids.forEach(function (v) { io.observe(v); });
+}
+// Copy BibTeX.
+var btn = document.getElementById('m-copy');
+if (btn) btn.addEventListener('click', function () {
+var t = document.getElementById('m-bibtext').textContent;
+(navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+btn.textContent = 'Copied';
+setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+}).catch(function () {});
+});
+})();
+&lt;/script&gt;</description></item></channel></rss>
