@@ -36,7 +36,7 @@ abstract_short = "ComposeMe is a human-centric generative model that enables dis
 # Is this a selected publication? (true/false)
 selected = true
 # Is this a featured publication? (true/false)
-featured = true
+featured = false
 
 # Projects (optional).
 # Associate this publication with one or more of your projects.

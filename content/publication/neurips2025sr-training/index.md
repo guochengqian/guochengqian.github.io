@@ -41,7 +41,7 @@ abstract_short = "We prevent shortcuts in adapter training by explicitly providi
 # Is this a selected publication? (true/false)
 selected = true
 # Is this a featured publication? (true/false)
-featured = true
+featured = false
 
 # Projects (optional).
 # Associate this publication with one or more of your projects.
