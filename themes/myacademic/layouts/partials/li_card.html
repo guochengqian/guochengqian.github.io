@@ -77,12 +77,12 @@
       {{ if or $hasCites $hasStars }}
       <div class="article-metadata-badges" style="margin-top: 8px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
         {{ if $hasCites }}
-        <img src="{{ printf "/img/pub/%s_cites.png" $slug }}"
+        <img src="{{ printf "/img/pub/%s_cites.png?v=%s" $slug (substr (readFile $citesPath | md5) 0 8) }}"
              alt="Google Scholar citations"
              style="height:20px; vertical-align:middle;">
         {{ end }}
         {{ if $hasStars }}
-        <img src="{{ printf "/img/pub/%s_stars.png" $slug }}"
+        <img src="{{ printf "/img/pub/%s_stars.png?v=%s" $slug (substr (readFile $starsPath | md5) 0 8) }}"
              alt="GitHub stars"
              style="height:20px; vertical-align:middle;">
         {{ end }}
