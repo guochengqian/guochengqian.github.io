@@ -294,6 +294,7 @@ height: auto;
 mix-blend-mode: multiply;
 filter: brightness(1.03) contrast(1.03);
 }
+body .m123 video.ink-media { height: auto !important; max-height: none !important; }
 body.dark .m123 .ink-media { mix-blend-mode: normal; filter: none; }
 body.dark .m123 .plate { background: var(--plate); border-radius: 18px; padding: 14px; }
 /* ── hero ── */
@@ -352,7 +353,7 @@ transition: background .15s, color .15s, border-color .15s;
 .m123 .pill.primary { background: var(--ink); border-color: var(--ink); color: var(--claude-bg, #f6efe4); }
 .m123 .pill.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .m123 .pill svg { width: 17px; height: 17px; flex: none; }
-.m-teaser { margin: clamp(48px, 7vw, 80px) 0 0; }
+.m123 .m-teaser { margin: clamp(44px, 5vw, 72px) 0 0; }
 .m-teaser video { aspect-ratio: 3 / 1; }
 /* ── sections ── */
 .m-section { padding-top: clamp(88px, 11vw, 150px); }
@@ -363,7 +364,7 @@ line-height: 1.12;
 letter-spacing: -.02em;
 }
 .m-head h2 span { display: block; color: var(--muted); font-weight: 400; }
-.m-head p { max-width: 68ch; margin-top: 18px !important; }
+.m-head p { max-width: none; margin-top: 18px !important; }
 .m-lede {
 font-family: var(--serif);
 font-size: clamp(26px, 3.2vw, 40px);
@@ -375,6 +376,17 @@ margin: 0 auto !important;
 text-align: center;
 }
 .m-lede em { font-style: normal; color: var(--accent); }
+/* ink-brush stroke under the key phrase */
+.m123 .brush { position: relative; white-space: nowrap; z-index: 0; color: var(--ink); }
+.m123 .brush svg {
+position: absolute; z-index: -1; pointer-events: none;
+left: -4%; width: 108%; bottom: -.12em; height: .82em;
+fill: var(--accent); opacity: .5; mix-blend-mode: multiply; overflow: visible;
+}
+body.dark .m123 .brush svg { opacity: .6; mix-blend-mode: normal; }
+.m123.js .brush svg { clip-path: inset(0 100% 0 0); transition: clip-path 1.15s cubic-bezier(.65,.05,.3,1) .15s; }
+.m123.js .brush.on svg { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .m123.js .brush svg { clip-path: none; transition: none; } }
 .m-points {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
@@ -394,7 +406,7 @@ gap: 0 clamp(24px, 4vw, 56px);
 .m-split &gt; :last-child { border-left: 1px solid var(--hair); padding-left: clamp(24px, 4vw, 56px); }
 .m-split p + p { margin-top: 14px !important; }
 .m123 figure { margin: 0; }
-.m123 figcaption { font-size: 14px; line-height: 1.55; margin-top: 14px; max-width: 80ch; color: var(--muted); }
+.m123 figcaption { font-size: 14px; line-height: 1.55; margin-top: 14px; max-width: none; color: var(--muted); }
 .m123 figcaption b { color: var(--ink); font-weight: 600; }
 .m-fig + .m-fig { margin-top: 56px; }
 /* comparison grid */
@@ -410,7 +422,7 @@ body .m123 .m-grid .lbl a:hover { color: var(--accent); }
 .m-grid .rule { grid-column: 1 / -1; height: 1px; background: var(--hair); padding: 0; margin: 8px 0; }
 .m-grid video, .m-grid img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 body.dark .m123 .m-grid video, body.dark .m123 .m-grid img { background: var(--plate); border-radius: 10px; }
-.m-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: 56px; }
+.m-pair { display: grid; grid-template-columns: 1fr; gap: 56px; margin-top: 56px; }
 /* results table */
 .m-table-wrap { overflow-x: auto; }
 .m-table { width: 100%; border-collapse: collapse; min-width: 640px; font-variant-numeric: tabular-nums; font-size: 15.5px; }
@@ -497,7 +509,7 @@ aria-label="Magic123 results on sixteen objects"&gt;&lt;/video&gt;
 &lt;p style="font-size:14px;text-align:center;margin-top:14px"&gt;Each triplet: the input image, a novel view rendered by Magic123, and the surface normals.&lt;/p&gt;
 &lt;!-- statement + three points --&gt;
 &lt;section class="m-section"&gt;
-&lt;p class="m-lede"&gt;Magic123 turns one unposed photo into a textured 3D mesh, balancing a 2D prior that &lt;em&gt;imagines&lt;/em&gt; detail against a 3D prior that &lt;em&gt;keeps&lt;/em&gt; the geometry consistent.&lt;/p&gt;
+&lt;p class="m-lede"&gt;Magic123 proposes a &lt;span class="brush"&gt;hybrid score distillation&lt;svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"&gt;&lt;defs&gt;&lt;filter id="m-brush" x="-4%" y="-40%" width="108%" height="180%" color-interpolation-filters="sRGB"&gt;&lt;feTurbulence type="fractalNoise" baseFrequency="0.018 0.32" numOctaves="3" seed="7" result="n"/&gt;&lt;feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="d"/&gt;&lt;feTurbulence type="fractalNoise" baseFrequency="0.004 0.75" numOctaves="2" seed="3" result="s"/&gt;&lt;feColorMatrix in="s" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 0 0 0 2.7" result="sm"/&gt;&lt;feComposite in="d" in2="sm" operator="in"/&gt;&lt;/filter&gt;&lt;/defs&gt;&lt;path filter="url(#m-brush)" d="M7 27 C 3 15, 16 7, 42 8 C 120 5, 250 7, 330 10 C 362 11, 386 13, 397 17 C 383 24, 352 30, 302 32 C 222 36, 112 37, 42 36 C 19 36, 9 33, 7 27 Z"/&gt;&lt;/svg&gt;&lt;/span&gt; that turns one unposed photo into a textured 3D mesh, balancing a 2D prior that &lt;em&gt;imagines&lt;/em&gt; detail against a 3D prior that &lt;em&gt;keeps&lt;/em&gt; the geometry consistent.&lt;/p&gt;
 &lt;div class="m-points"&gt;
 &lt;div&gt;
 &lt;h3&gt;Coarse, then fine&lt;/h3&gt;
@@ -563,16 +575,16 @@ aria-label="Magic123 results on sixteen objects"&gt;&lt;/video&gt;
 &lt;!-- trade-off --&gt;
 &lt;section class="m-section"&gt;
 &lt;div class="m-head"&gt;
-&lt;h2&gt;The 2D&amp;ndash;3D trade-off&lt;span&gt;Imagination versus precision, set by one weight.&lt;/span&gt;&lt;/h2&gt;
+&lt;h2&gt;The 2D&amp;ndash;3D trade-off&lt;span&gt;Generalization versus consistency, set by one weight.&lt;/span&gt;&lt;/h2&gt;
 &lt;p&gt;A 2D prior alone favors exploration: it imagines rich detail but can break 3D consistency. A 3D prior alone favors exploitation: precise but simplified geometry. Magic123 uses both and exposes the balance as &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;. At the default &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;1 it gives identity-preserving 3D with fine geometry and convincing texture, from common objects (a teddy bear) to uncommon ones (a dragon statue).&lt;/p&gt;
 &lt;/div&gt;
 &lt;figure class="m-fig plate"&gt;
 &lt;img class="ink-media" src="assets/images/priors_fig.jpg" alt="3D prior only, joint 2D and 3D prior, and 2D prior only, on a teddy bear, stacked donuts and a dragon statue" loading="lazy"&gt;
-&lt;figcaption style="padding:0 4px"&gt;&lt;b&gt;One prior or both.&lt;/b&gt; 3D prior only (left) is consistent but oversimplified; 2D prior only (right) is detailed but inconsistent; the joint prior (middle) keeps both.&lt;/figcaption&gt;
+&lt;figcaption&gt;&lt;b&gt;One prior or both.&lt;/b&gt; 3D prior only (left) is consistent but oversimplified; 2D prior only (right) is detailed but inconsistent; the joint prior (middle) keeps both.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;figure class="m-fig plate"&gt;
 &lt;img class="ink-media" src="assets/images/lambda_fig.jpg" alt="Results for lambda 2D/3D from 0 to infinity on a dragon, a clownfish and a teddy bear" loading="lazy"&gt;
-&lt;figcaption style="padding:0 4px"&gt;&lt;b&gt;Sweeping &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;.&lt;/b&gt; Larger values give more imaginative, less precise geometry, and vice versa; &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;1 is the default.&lt;/figcaption&gt;
+&lt;figcaption&gt;&lt;b&gt;Sweeping &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;.&lt;/b&gt; Larger values give more imaginative, less precise geometry, and vice versa; &amp;lambda;&lt;sub&gt;2D/3D&lt;/sub&gt;&amp;nbsp;=&amp;nbsp;1 is the default.&lt;/figcaption&gt;
 &lt;/figure&gt;
 &lt;div class="m-pair"&gt;
 &lt;figure class="plate"&gt;
@@ -668,6 +680,16 @@ v.pause();
 });
 }, { rootMargin: '200px 0px' });
 vids.forEach(function (v) { io.observe(v); });
+}
+// Draw the brush stroke when the statement scrolls into view.
+var root = document.querySelector('.m123');
+var brush = document.querySelector('.m123 .brush');
+if (root &amp;&amp; brush &amp;&amp; 'IntersectionObserver' in window) {
+root.classList.add('js');
+var bo = new IntersectionObserver(function (es) {
+es.forEach(function (e) { if (e.isIntersecting) { brush.classList.add('on'); bo.disconnect(); } });
+}, { threshold: 0.6 });
+bo.observe(brush);
 }
 // Copy BibTeX.
 var btn = document.getElementById('m-copy');
